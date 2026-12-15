@@ -83,7 +83,7 @@ button{appearance:none;border:0;margin:0;font:inherit;color:inherit;background:n
 .ias a{min-height:44px;display:inline-flex;align-items:center;font:400 1.15rem var(--titulo);text-decoration-color:var(--oro)}
 .ias a:hover{color:var(--oro2)}
 
-/* guardas: la maleta de Julia, para armar con los dedos */
+/* guardas: la maleta de Pepa, para armar con los dedos */
 .guardas{padding:var(--e5) 0;background-color:var(--guarda);color:#FFF6E6;background-image:var(--trama);background-size:132px 132px}
 .mesa{display:grid;gap:var(--e3);margin-top:var(--e3)}
 .cosas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;align-content:start}
@@ -285,8 +285,8 @@ footer svg{width:100%;height:clamp(250px,24vw,340px)}
 <main>
 <section class="guardas" id="guardas">
 <div class="in">
-<h2>Armá la maleta de Julia</h2>
-<p class="sub">Julia es un ejemplo inventado. Tocá sus cuatro cosas para guardarlas y mirá cómo cambia lo que le responde la IA.</p>
+<h2>Armá la maleta de Pepa</h2>
+<p class="sub">Pepa es un ejemplo inventado. Tocá sus cuatro cosas para guardarlas y mirá cómo cambia lo que le responde la IA.</p>
 <div class="mesa">
 <div>
 <div class="cosas" id="cosas"></div>
@@ -306,7 +306,7 @@ footer svg{width:100%;height:clamp(250px,24vw,340px)}
 <p>Recordá que la comunicación es la clave.</p>
 </div>
 <div class="resp con" id="con">
-<h3>La IA, con la maleta de Julia</h3>
+<h3>La IA, con la maleta de Pepa</h3>
 <div id="partes"></div>
 <p class="final">Podés empezar así: «Te lo digo porque te quiero y porque yo querría saberlo: esto no está saliendo bien. ¿Lo vemos juntas mañana?»</p>
 </div>
@@ -900,7 +900,7 @@ seguro(()=>{
   $('nevada').innerHTML=h;
 });
 
-// la maleta de Julia: cada cosa que se guarda escribe una línea y cambia la respuesta
+// la maleta de Pepa: cada cosa que se guarda escribe una línea y cambia la respuesta
 seguro(()=>{
   const ico=k=>`<svg viewBox="-70 -150 140 154" aria-hidden="true">${COSAS[k]()}</svg>`;
   $('cosas').innerHTML=JULIA.map(([k,n],i)=>`<div class="cosa${i?'':' toca'}"><button type="button" data-n="${i}" aria-pressed="false">${ico(k)}<b>${n}</b><i><em style="font-style:normal">+<span> Guardar</span></em></i></button></div>`).join('');
@@ -911,7 +911,7 @@ seguro(()=>{
   s+=R(34,366,572,76,22,'#0B2A1C')+R(46,374,548,54,14,'#E3C685')+P('M46 402Q110 384 180 400T320 398T460 400T594 394V440H46Z','#F8F2E2');
   JULIA.forEach(([k],i)=>{s+=`<g id="mini${i}"><g class="hueco">${C(xs[i],346,46,'#000','fill-opacity=".14" stroke="#F6DDA2" stroke-width="2.5" stroke-dasharray="9 8"')}${L(`M${xs[i]-12} 346h24M${xs[i]} 334v24`,ORO2,4)}</g><g class="obj"><g transform="translate(${xs[i]} 414) scale(${es[i]})">${COSAS[k]()}</g></g></g>`});
   s+=frente(26,404,588,104,'cm','url(#cueroV)')+R(18,396,604,20,10,OROS)+R(18,396,604,11,5.5,ORO)+L('M30 400H610',ORO2,2.5)+cierre(320,398);
-  s+=`<g transform="translate(232 470) rotate(-4)">${R(-44,-17,88,34,4,'#FFF6DF')}<text y="7" font-size="21" ${FT}>Julia</text></g>`;
+  s+=`<g transform="translate(232 470) rotate(-4)">${R(-44,-17,88,34,4,'#FFF6DF')}<text y="7" font-size="21" ${FT}>Pepa</text></g>`;
   $('mini').innerHTML=s;
   const dentro=new Set(),tags=[...$('cosas').children],ents=[...$('ents').children],tempo=[];
   function escribir(i){

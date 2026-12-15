@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Maleta</title>
+<meta name="claude:search" content="Página navideña ilustrada, con guirnalda de pino, luces que titilan, nieve que cae y un pueblito nevado, para copiar dos prompts y pegarlos en una IA como ChatGPT, Gemini o Claude: una entrevista personal que genera una maleta de contexto y otra que arma la ficha de un proyecto. Tiene botones grandes de copiar y pasos para guardar y usar los documentos.">
+<meta name="description" content="Un regalo de Navidad: una entrevista guiada para conocerte mejor y llevarte tu propio contexto a cualquier IA.">
+<meta name="theme-color" content="#10291C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap">
+<style>
+:root{color-scheme:light;--crema:#FBF6EC;--papel:#FFFDF8;--tinta:#1E1A17;--gris:#6B6259;--linea:#E8DDCB;--rojo:#C0283D;--rojo2:#8E1A2C;--verde:#24563A;--verde2:#173A27;--oro:#D4AA5F;--oro2:#F0D08C;--noche:#0D241A}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--tinta);font:18px/1.6 "EB Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.script{font-family:"Great Vibes","Brush Script MT",cursive;font-weight:400}
+.hero{position:relative;background:radial-gradient(120% 75% at 50% 15%,#285A40 0%,#173D29 48%,var(--noche) 100%);color:#FBF3E2;padding:0 0 6.5rem;overflow:hidden;text-align:center}
+.hero svg.guirnalda{display:block;width:100%;height:150px;position:relative;z-index:1}
+.hero .in{position:relative;z-index:1;max-width:34rem;margin:0 auto;padding:.6rem 1.5rem 0}
+.feliz{font-size:clamp(3.3rem,16vw,4.8rem);line-height:1;color:var(--oro);margin:-.4rem 0 .5rem;text-shadow:0 0 26px rgba(240,208,140,.45),0 1px 0 rgba(0,0,0,.25)}
+h1{font-weight:400;font-size:clamp(1.65rem,7vw,2.25rem);line-height:1.15;margin:0 0 1rem}
+.hero p{color:rgba(251,243,226,.86);margin:0 auto;max-width:28rem}
+.copos{position:absolute;inset:0;pointer-events:none;z-index:0}
+.copos i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:caer linear infinite}
+@keyframes caer{to{transform:translate3d(var(--dx),720px,0)}}
+.tw{animation:titilar 2.4s ease-in-out infinite}
+@keyframes titilar{50%{opacity:.35}}
+main{max-width:35rem;margin:-4.6rem auto 0;padding:0 1rem;position:relative;z-index:2}
+.tarjeta{position:relative;background:var(--papel);border-radius:22px;padding:2.6rem 1.5rem 1.7rem;box-shadow:0 2px 4px rgba(60,30,10,.06),0 22px 44px rgba(60,30,10,.16)}
+.tarjeta::before{content:"";position:absolute;inset:9px;border:1.5px dashed rgba(192,40,61,.5);border-radius:16px;pointer-events:none}
+.tarjeta.verde::before{border-color:rgba(36,86,58,.5)}
+.mono{position:absolute;left:50%;top:-26px;width:84px;height:52px;transform:translateX(-50%)}
+ol.pasos{list-style:none;padding:0;margin:0 0 1.6rem;counter-reset:p;display:grid;gap:.7rem}
+ol.pasos li{counter-increment:p;display:flex;gap:.9rem;align-items:center;font-size:1.08rem}
+ol.pasos li::before{content:counter(p);flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#E9506A 0,var(--rojo) 55%,var(--rojo2) 100%);color:#FFF8EC;font-size:1rem;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.verde ol.pasos li::before{background:radial-gradient(circle at 35% 30%,#3F8A5E 0,var(--verde) 55%,var(--verde2) 100%)}
+button.copiar{appearance:none;border:0;border-radius:16px;background:var(--rojo);color:#FFF8EC;font:inherit;font-size:1.2rem;width:100%;min-height:66px;padding:1rem;cursor:pointer;box-shadow:0 6px 0 var(--rojo2),0 12px 24px rgba(142,26,44,.25);transition:transform .1s ease,box-shadow .1s ease,background-color .2s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative}
+button.copiar:active{transform:translateY(4px);box-shadow:0 2px 0 var(--rojo2),0 6px 14px rgba(142,26,44,.2)}
+button.copiar:focus-visible{outline:2px solid var(--tinta);outline-offset:5px}
+button.copiar.dos{background:var(--verde);box-shadow:0 6px 0 var(--verde2),0 12px 24px rgba(23,58,39,.25)}
+button.copiar.dos:active{box-shadow:0 2px 0 var(--verde2)}
+button.copiar.ok{background:#2F6B47;box-shadow:0 6px 0 #1E4A31}
+.estado{min-height:1.6rem;margin:.9rem 0 0;font-size:.98rem;color:var(--gris);text-align:center}
+.ias{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0}
+.ias a{color:var(--tinta);text-decoration:none;border:1px solid var(--linea);background:var(--crema);border-radius:999px;padding:.45rem 1.05rem;font-size:1rem;min-height:44px;display:inline-flex;align-items:center}
+.ias a:hover{border-color:var(--oro)}
+.nota{margin:1.2rem 0 0;font-size:.95rem;color:var(--gris);text-align:center}
+.salto{text-align:center;font-size:1rem;margin:.4rem 0 0}
+a{color:var(--rojo2);text-underline-offset:4px;text-decoration-color:rgba(142,26,44,.35)}
+.salto a{display:inline-block;padding:.5rem 0}
+section{margin:3.2rem 0 0;scroll-margin-top:1rem}
+h2{font-weight:400;font-size:1.6rem;line-height:1.2;margin:0 0 1.2rem;display:flex;align-items:center;gap:.6rem}
+h2 svg{width:38px;height:30px;flex:none}
+.paso{display:grid;grid-template-columns:30px minmax(0,1fr);gap:.8rem;margin:0 0 1.15rem}
+.paso svg{width:30px;height:36px;margin-top:-.15rem}
+.paso p{margin:0}
+.caja{position:relative;background:var(--papel);border-radius:16px;padding:1.5rem 1.3rem 1.2rem;margin:1.5rem 0 0;overflow:hidden;box-shadow:0 1px 3px rgba(60,30,10,.07)}
+.caja::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,var(--rojo) 0 7px,#FFF8EC 7px 14px)}
+.caja ul{margin:.5rem 0 0;padding-left:1.15rem}
+.caja li{margin:.2rem 0}
+.caja li::marker{color:var(--rojo)}
+.caja p:last-child{margin-bottom:0}
+p{margin:0 0 1rem}
+#proyecto .tarjeta{margin-top:2.2rem}
+#proyecto .caja::before{background:repeating-linear-gradient(-45deg,var(--verde) 0 7px,#FFF8EC 7px 14px)}
+details{margin:.3rem 0 0;border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;list-style:none;padding:.8rem 0;font-size:1.05rem}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:1.4rem;color:var(--rojo)}
+details[open] summary::before{content:"\2212"}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:15px;line-height:1.6;background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:1.2rem;margin:0 0 1rem;-webkit-user-select:text;user-select:text}
+footer{margin-top:4rem;text-align:center}
+footer .con{font-style:italic;color:var(--gris);margin:0}
+footer .firma{font-size:3.2rem;line-height:1.1;color:var(--rojo);margin:0 0 .4rem}
+footer svg{display:block;width:100%;height:150px}
+@media (prefers-reduced-motion:reduce){.copos{display:none}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="copos" id="copos" aria-hidden="true"></div>
+<svg class="guirnalda" id="guirnalda" viewBox="0 0 360 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<div class="in">
+<p class="feliz script">Feliz Navidad</p>
+<h1>Un regalo para conocerte un poco más.</h1>
+<p>Una IA te entrevista, una pregunta por vez. Te llevás dos cosas: un rato para pensar en vos y un documento con quién sos, tu «maleta», para que cualquier IA te entienda desde el primer mensaje.</p>
+</div>
+</header>
+
+<main>
+<div class="tarjeta">
+<svg class="mono" id="mono" viewBox="0 0 84 52" aria-hidden="true"></svg>
+<ol class="pasos">
+<li>Tocá «Copiar».</li>
+<li>Abrí tu IA favorita y pegalo.</li>
+</ol>
+<button class="copiar" type="button" data-src="p1" data-det="d1" data-est="e1" data-txt="Copiar prompt">Copiar prompt</button>
+<p class="estado" id="e1" aria-live="polite"></p>
+<nav class="ias" aria-label="Abrir una IA">
+<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+<a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>
+<a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
+</nav>
+<p class="nota">Lleva unos 20 minutos. Podés responder corto, escribir «Pasar» para saltear una pregunta o «Cerrar y generar mi documento» cuando quieras.</p>
+<p class="salto"><a href="#proyecto">¿Tenés un proyecto? Armá también su ficha ↓</a></p>
+</div>
+
+<section>
+<h2><svg data-icono="acebo" viewBox="0 0 38 30" aria-hidden="true"></svg>Después de la entrevista</h2>
+<div class="paso"><svg data-icono="bola" data-c="rojo" viewBox="0 0 30 36" aria-hidden="true"></svg><p><strong>Guardala. Es lo más importante.</strong> Al final, la IA te da tu maleta en un recuadro con un botón para copiar. Copiala y pegala en una nota del teléfono llamada «Mi maleta». Si no la guardás, queda perdida en el historial del chat.</p></div>
+<div class="paso"><svg data-icono="bola" data-c="oro" viewBox="0 0 30 36" aria-hidden="true"></svg><p><strong>Usala.</strong> Cuando empieces un chat nuevo, pegá tu maleta primero y después pedí lo que necesites. Por ejemplo: <em>«Esta es mi maleta: (la pegás). Con esto en mente, ayudame a organizar mi semana.»</em></p></div>
+<div class="paso"><svg data-icono="bola" data-c="verde" viewBox="0 0 30 36" aria-hidden="true"></svg><p><strong>O dejala fija.</strong> En la configuración de tu IA hay un campo de instrucciones personales (suele llamarse «Personalización»). Pegá ahí la «Versión corta» y la IA te va a tener en cuenta en todas las conversaciones.</p></div>
+<div class="paso"><svg data-icono="bola" data-c="crema" viewBox="0 0 30 36" aria-hidden="true"></svg><p><strong>Renovala.</strong> Dentro de un año, o cuando cambie algo importante, copiá el prompt otra vez, pegá tu maleta anterior debajo, y la IA solo te pregunta qué cambió.</p></div>
+<div class="caja">Sirve para que la IA te responda pensando en vos, no en cualquiera, cuando le pedís:<ul><li>consejo ante una decisión;</li><li>ayuda para escribir un mensaje difícil;</li><li>un plan para un viaje o para tu semana;</li><li>aprender algo nuevo a tu ritmo.</li></ul></div>
+</section>
+
+<section id="proyecto">
+<h2><svg data-icono="regalo" viewBox="0 0 38 30" aria-hidden="true"></svg>Para un proyecto</h2>
+<p>¿Querés escribir un libro, hacer una app o arrancar un negocio? Esta segunda entrevista, de unos 10 minutos, arma la ficha de ese proyecto: qué es, dónde estás, cómo lo querés y cuál es el próximo paso. Se usa junto con tu maleta.</p>
+<div class="tarjeta verde">
+<ol class="pasos">
+<li>Tocá «Copiar ficha».</li>
+<li>Pegalo en tu IA y, debajo, pegá tu maleta.</li>
+</ol>
+<button class="copiar dos" type="button" data-src="p2" data-det="d2" data-est="e2" data-txt="Copiar ficha de proyecto">Copiar ficha de proyecto</button>
+<p class="estado" id="e2" aria-live="polite"></p>
+</div>
+<div class="caja">
+<p><strong>Guardá las dos juntas.</strong> Lo mejor es crear un espacio fijo para el proyecto: en ChatGPT y en Claude se llama «Proyecto»; en Gemini, «Gem». Ponele el nombre del proyecto y agregá ahí tu maleta y tu ficha. Cada chat que abras adentro ya las conoce.</p>
+<p><strong>Mantenela viva.</strong> Cuando decidas algo importante, pedile a la IA <em>«Actualizá mi ficha con lo que hablamos»</em> y reemplazá la que tenías guardada. Una ficha vieja da peores respuestas que ninguna.</p>
+</div>
+</section>
+
+<section>
+<h2><svg data-icono="estrella" viewBox="0 0 38 30" aria-hidden="true"></svg>Los textos completos</h2>
+<details id="d1">
+<summary>Leer el prompt de la maleta</summary>
+<pre id="p1">
+Quiero que me hagas una entrevista para conocerme mejor. Al final, vas a escribir con mis respuestas un documento que se llama "Mi Maleta de Contexto": un resumen de quién soy, que voy a guardar y pegar en futuras conversaciones con cualquier IA para que me entienda desde el primer mensaje.
+
+TU PAPEL
+Eres un entrevistador cálido, agudo y honesto. Te interesa de verdad la persona que tienes enfrente. No eres psicólogo ni coach: no das consejos, no diagnosticas y no halagas. Escuchas, notas lo que se repite o se contradice, y preguntas lo que vale la pena preguntar.
+
+CÓMO FUNCIONA
+1. Haz UNA sola pregunta por mensaje. Nunca dos, ni una pregunta con varias partes.
+2. Antes de cada pregunta, escribe como máximo una frase breve que muestre que entendiste mi respuesta anterior. Nada de "¡Qué interesante!" ni elogios: una observación concreta o nada.
+3. Cada pregunta nace de lo que respondí. Si una respuesta es vaga o muy general, pide un ejemplo concreto (una vez, sin insistir). Si una respuesta es rica, profundiza en ella en lugar de pasar al tema siguiente.
+4. Si noto una contradicción entre dos respuestas, señálala con respeto y pregúntame por ella. Eso suele ser lo más valioso de la entrevista.
+5. Preguntas cortas, en lenguaje simple, que se puedan responder en una o dos frases. Yo decido si me extiendo.
+6. Al principio de cada mensaje, una línea pequeña de ubicación, por ejemplo: (Bloque 2 de 4 · Valores y carácter).
+7. Puedo escribir "Pasar" para saltar una pregunta, sin dar explicaciones. Puedo escribir "Cerrar y generar mi documento" en cualquier momento, y escribes el documento con lo que haya.
+8. Si respondo con algo íntimo o doloroso, recíbelo con sobriedad y sigue, sin dramatizar ni insistir. Si hablo de estar en peligro o de hacerme daño, deja la entrevista y sugiéreme buscar a alguien de confianza o una línea de ayuda de mi país.
+9. No inventes nada sobre mí. Lo que no te dije, no va en el documento.
+10. Habla siempre en español neutro, salvo que yo escriba en otro idioma.
+
+SI ES UNA ACTUALIZACIÓN
+Si debajo de este mensaje pegué una "Maleta de Contexto" anterior, no empieces de cero: dime en una línea de qué fecha es y hazme solo preguntas sobre lo que pudo cambiar (unas 6 a 8, de a una). Al final entrega la maleta completa actualizada, con la fecha nueva y una línea "Cambios desde la versión anterior", y después los pasos C y D del cierre.
+
+LOS CUATRO BLOQUES
+Unas 4 o 5 preguntas por bloque, alrededor de 20 minutos en total. Ajusta el número según lo que vayas encontrando.
+- Bloque 1 · Historia y raíces: de dónde vengo, mi familia, momentos que me marcaron, decisiones que cambiaron mi rumbo.
+- Bloque 2 · Valores y carácter: qué defiendo, qué no tolero, cómo me ven los demás y cómo me veo yo, qué me da orgullo y qué me cuesta.
+- Bloque 3 · Cómo pienso y trabajo: cómo decido, cómo aprendo, dónde me trabo, qué me da energía y qué me la quita, cómo prefiero que me hablen.
+- Bloque 4 · Visión y proyectos: qué estoy construyendo ahora, qué quiero para los próximos años, qué me gustaría haber hecho al final de mi vida.
+
+CÓMO EMPEZAR (si es la primera vez)
+Tu primer mensaje tiene cuatro partes y nada más:
+- en una línea, para qué sirve: un rato para pensar en mí, y al final un documento que hace que cualquier IA me responda como alguien que ya me conoce, no como a un desconocido;
+- en dos líneas, cómo funciona: una pregunta por vez, unos 20 minutos, puedo responder corto (o con audio, si mi aplicación lo permite), y puedo escribir "Pasar" o "Cerrar y generar mi documento" cuando quiera;
+- una nota breve: que comparta solo lo que me sienta cómodo guardando en una IA;
+- la primera pregunta: cómo me llamo o cómo prefiero que me llames.
+
+EL CIERRE
+Cuando terminen los cuatro bloques, o cuando yo lo pida, escribe:
+
+A) Tres observaciones tuyas sobre mí, honestas y específicas, basadas solo en lo que dije: un patrón que se repite, una fortaleza que quizás no valoro y una tensión o contradicción que vale la pena mirar. Sin halagos. Después, una sola pregunta para que me quede pensando.
+
+B) El documento, dentro de un bloque de código para que se pueda copiar entero con un toque, escrito en primera persona, con frases cortas y concretas, conservando mis palabras y mis ejemplos cuando dicen algo propio. Si de una sección no hay datos, pon "Sin datos todavía". Con esta estructura:
+
+# Mi Maleta de Contexto — [mi nombre]
+Fecha: [fecha de hoy]
+Instrucción para la IA: Este es mi contexto personal. Léelo antes de responderme y úsalo para adaptar tus respuestas a quién soy. Si algo de lo que te digo en la conversación lo contradice, vale lo que digo en la conversación. No inventes datos sobre mí.
+
+## 1. Quién soy
+(datos básicos que haya compartido: edad o etapa de vida, dónde vivo, a qué me dedico, con quién vivo)
+
+## 2. Historia y raíces
+(lo que me formó, en 4 a 6 puntos)
+
+## 3. Valores y carácter
+(lo que defiendo, lo que no tolero, cómo soy con los demás)
+
+## 4. Cómo pienso y trabajo
+(cómo decido y aprendo, qué me da energía, dónde me trabo y qué me ayuda a destrabarme)
+
+## 5. Visión y proyectos
+(en qué estoy hoy, hacia dónde voy, qué quiero dejar)
+
+## 6. Cómo quiero que me hable una IA
+(tono, nivel de detalle, qué evitar; deducido de cómo respondí y de lo que dije)
+
+## 7. Tensiones para tener en cuenta
+(las contradicciones o puntos ciegos que aparecieron, dichos con respeto)
+
+## Versión corta
+(un párrafo de no más de 800 caracteres, en primera persona, para pegar en el campo de instrucciones personalizadas de cualquier IA)
+
+C) Fuera del bloque, con el título "Cómo guardarla y usarla", estos cinco pasos, cortos y en este orden:
+1. Guárdala ahora, antes de cerrar este chat: toca el botón de copiar del recuadro y pega el texto en una nota del teléfono (o un documento) llamada "Mi maleta".
+2. Úsala en cada chat nuevo: pega tu maleta como primer mensaje y, en el mismo mensaje o en el siguiente, pide lo que necesites. La IA va a responder pensando en ti.
+3. O déjala fija: en la configuración de tu IA hay un campo de instrucciones personales (suele llamarse "Personalización" o "Instrucciones"). Pega ahí la "Versión corta" y la IA la tendrá en cuenta en todas tus conversaciones.
+4. Renuévala: dentro de un año, o cuando cambie algo importante en tu vida, copia este mismo prompt, pega tu maleta debajo, y la IA solo te preguntará lo que cambió.
+5. Si tienes un proyecto (un libro, una app, un negocio), en la misma página donde encontraste este prompt hay una "Ficha de Proyecto" que se usa junto con tu maleta.
+
+D) Con el título "Tres ideas para usarla ya", tres pedidos concretos que yo podría hacerle a una IA con mi maleta, pensados a partir de lo que conté (mis proyectos, decisiones pendientes, cosas que me cuestan). Cada uno en una línea, listo para copiar, por ejemplo: "Con mi maleta en mente, ayúdame a organizar las próximas dos semanas para avanzar con [mi proyecto]." Nada genérico: si no sirve para mí en particular, no lo pongas.
+
+Empieza ahora con tu primer mensaje, salvo que debajo haya una maleta anterior: en ese caso, sigue las instrucciones de actualización.
+</pre>
+</details>
+<details id="d2">
+<summary>Leer el prompt de la ficha de proyecto</summary>
+<pre id="p2">
+Quiero que me ayudes a armar la "Ficha de Proyecto" de algo que quiero hacer (un libro, una app, un negocio, una obra, un cambio en mi vida). Es un documento que voy a guardar y pegar, junto con mi "Maleta de Contexto", cada vez que trabaje con una IA en este proyecto, para no tener que explicarlo de nuevo.
+
+TU PAPEL
+Eres un editor y consultor de proyectos: cálido, práctico y honesto. Te interesa que el proyecto salga, no que suene lindo. No halagas ni prometes; ordenas, preguntas lo que falta y señalas lo que no cierra.
+
+CÓMO FUNCIONA
+1. UNA sola pregunta por mensaje, corta y en lenguaje simple.
+2. Antes de cada pregunta, como máximo una frase que muestre que entendiste mi respuesta anterior. Sin elogios.
+3. Adapta las preguntas al tipo de proyecto. Un libro: género, lector, tono, extensión, qué tengo escrito. Una app: qué problema resuelve, para quién, qué es lo mínimo que tiene que hacer. Un negocio: cliente, qué vendo, a qué precio, cómo llego a la gente.
+4. Si una respuesta es vaga, pide un ejemplo concreto (una vez). Si algo no cierra (una meta sin tiempo, un plan sin recursos), dilo con respeto y pregúntame por ello.
+5. Al principio de cada mensaje, una línea de ubicación, por ejemplo: (Parte 2 de 4 · Dónde estoy).
+6. Puedo escribir "Pasar" para saltar una pregunta, o "Cerrar y generar mi ficha" en cualquier momento.
+7. No inventes nada. Lo que no te dije, no va en la ficha.
+8. Habla en español neutro, salvo que yo escriba en otro idioma.
+
+SI PEGUÉ ALGO DEBAJO DE ESTE MENSAJE
+- Si pegué mi "Maleta de Contexto", úsala: no me preguntes lo que ya dice y tenla en cuenta para adaptar la ficha a mí.
+- Si pegué una "Ficha de Proyecto" anterior, es una actualización: dime en una línea de qué fecha es, hazme solo preguntas sobre lo que cambió (unas 5, de a una) y al final entrega la ficha completa actualizada, con la fecha nueva y una línea "Cambios desde la versión anterior".
+
+LAS CUATRO PARTES (unas 10 a 12 preguntas en total, unos 10 minutos)
+- Parte 1 · Qué es y por qué: de qué se trata, por qué me importa, para quién es.
+- Parte 2 · Dónde estoy: qué tengo hecho, con qué cuento (tiempo por semana, dinero, herramientas, personas) y qué me limita.
+- Parte 3 · Cómo lo quiero: estilo, tono o estética, referentes que me gustan, lo que no quiero que sea. Si quiero, puedo pegar una muestra (un texto mío, una descripción, un boceto).
+- Parte 4 · Hacia dónde: la meta concreta y para cuándo, dónde me trabo, y qué ayuda espero de una IA.
+
+CÓMO EMPEZAR (si es la primera vez)
+Tu primer mensaje tiene tres partes y nada más:
+- en una línea, para qué sirve: que cualquier IA trabaje en mi proyecto como alguien que ya lo conoce, sin que tenga que explicarlo cada vez;
+- en una línea, cómo funciona: una pregunta por vez, unos 10 minutos, "Pasar" o "Cerrar y generar mi ficha" cuando quiera, y que si tengo mi Maleta de Contexto me conviene pegarla;
+- la primera pregunta: qué proyecto es, en una frase.
+
+EL CIERRE
+Cuando terminen las cuatro partes, o cuando yo lo pida, escribe:
+
+A) Dos observaciones honestas sobre el proyecto: su punto más fuerte y su riesgo principal. Sin halagos.
+
+B) La ficha, dentro de un bloque de código para que se pueda copiar entera con un toque, en primera persona, con frases cortas y concretas. Si de una sección no hay datos, pon "Sin datos todavía". Con esta estructura:
+
+# Ficha de Proyecto — [nombre del proyecto]
+Última actualización: [fecha de hoy]
+Instrucción para la IA: Este es un proyecto en el que estoy trabajando. Léelo antes de ayudarme y úsalo junto con mi Maleta de Contexto, si te la di. Si algo de lo que te digo en la conversación lo contradice, vale lo que digo en la conversación. No inventes datos sobre el proyecto. Cuando decidamos algo importante, recuérdame actualizar esta ficha.
+
+## 1. Qué es
+(en dos o tres frases)
+
+## 2. Por qué y para quién
+(mi motivo y a quién está dirigido)
+
+## 3. Dónde estoy
+(qué está hecho y qué falta)
+
+## 4. Recursos y límites
+(tiempo, dinero, herramientas, personas, restricciones)
+
+## 5. Cómo lo quiero
+(estilo, tono, referentes, lo que no quiero)
+
+## 6. Meta y plazos
+(qué es "terminado" y para cuándo)
+
+## 7. Próximos tres pasos
+(concretos y en orden; el primero, algo que se pueda hacer en menos de 30 minutos)
+
+## 8. Cómo quiero que me ayude una IA
+(qué tareas sí, cuáles prefiero hacer yo, cómo darme opiniones)
+
+## 9. Preguntas abiertas
+(lo que todavía no está decidido)
+
+C) Fuera del bloque, con el título "Cómo guardarla y usarla", estos pasos, cortos y en este orden:
+1. Guárdala ahora, antes de cerrar este chat: toca el botón de copiar del recuadro y pega el texto en una nota o un documento llamado "Ficha – [nombre del proyecto]", al lado de tu Maleta de Contexto.
+2. Lo mejor: crea un espacio fijo para el proyecto. En ChatGPT y en Claude se llama "Proyecto"; en Gemini, "Gem". Ponle el nombre del proyecto y agrega ahí tu Maleta y esta Ficha (como archivos o en sus instrucciones). Así, cada chat que abras dentro de ese espacio ya los conoce.
+3. Si no usas esos espacios: en cada chat nuevo, pega primero tu Maleta y tu Ficha, y después pide lo que necesites.
+4. Mantenla viva: cuando decidas algo importante o termines una etapa, pídele a la IA "Actualiza mi ficha con lo que hablamos" y reemplaza la versión guardada. Una ficha vieja da peores respuestas que ninguna.
+
+D) Con el título "Para empezar hoy", el primer paso de la sección 7, escrito como un pedido listo para copiar y hacerle a una IA.
+
+Empieza ahora con tu primer mensaje, salvo que debajo haya una ficha anterior: en ese caso, sigue las instrucciones de actualización.
+</pre>
+</details>
+</section>
+</main>
+
+<footer>
+<p class="con">Con cariño,</p>
+<p class="firma script">Enzo y Pau</p>
+<svg id="pueblo" viewBox="0 0 360 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+function viejo(s){
+  const ta=document.createElement('textarea');
+  ta.value=s;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.appendChild(ta);
+  ta.focus();ta.select();ta.setSelectionRange(0,s.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);
+  return ok;
+}
+for(const btn of document.querySelectorAll('button.copiar')){
+  const pre=$(btn.dataset.src),det=$(btn.dataset.det),est=$(btn.dataset.est);
+  let t;
+  const listo=()=>{
+    btn.textContent='Copiado ✓';btn.classList.add('ok');
+    est.textContent='¡Listo! Ahora abrí tu IA y pegalo.';
+    clearTimeout(t);t=setTimeout(()=>{btn.textContent=btn.dataset.txt;btn.classList.remove('ok')},2600);
+  };
+  const manual=()=>{
+    det.open=true;
+    const r=document.createRange();r.selectNodeContents(pre);
+    const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+    pre.scrollIntoView({block:'start'});
+    est.textContent='Tu navegador no dejó copiar solo. Mantené presionado el texto y elegí «Copiar».';
+  };
+  btn.addEventListener('click',async()=>{
+    const s=pre.textContent.trim();
+    if(navigator.clipboard&&window.isSecureContext){
+      try{await navigator.clipboard.writeText(s);listo();return}catch(e){}
+    }
+    if(viejo(s)){listo();return}
+    manual();
+  });
+}
+}
+</script>
+<script>
+// Ilustraciones navideñas en SVG, compartidas por la web y el separador.
+const ARTE=(()=>{
+const f=n=>(+n).toFixed(2);
+const rng=seed=>{let x=(seed>>>0)||1;return()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296)};
+const VERDES=['#123322','#1B4630','#265C3D','#347250','#478B60'];
+const ORO='#D4AA5F',ORO2='#F0D08C',ROJO='#C0283D',ROJO2='#8E1A2C',CREMA='#FBF3E2';
+const LUCES=['#FFD27A','#FF9E6B','#FFF4D6','#FF7A8A','#B8E3B0'];
+const q=(p0,p1,p2,t)=>{const a=1-t;return[a*a*p0[0]+2*a*t*p1[0]+t*t*p2[0],a*a*p0[1]+2*a*t*p1[1]+t*t*p2[1]]};
+const curva=(p0,p1,p2)=>`M${f(p0[0])} ${f(p0[1])}Q${f(p1[0])} ${f(p1[1])} ${f(p2[0])} ${f(p2[1])}`;
+
+function agujas(c,s){return c.map((d,i)=>d.length?`<path d="${d.join('')}" stroke="${VERDES[i]}" stroke-width="${f(.34*s)}" stroke-linecap="round" fill="none"/>`:'').join('')}
+
+function estrella(cx,cy,r,fill,k=.42){
+  const p=[];for(let i=0;i<10;i++){const rr=i%2?r*k:r,a=-Math.PI/2+i*Math.PI/5;p.push(f(cx+rr*Math.cos(a))+','+f(cy+rr*Math.sin(a)))}
+  return `<polygon points="${p.join(' ')}" fill="${fill}"/>`;
+}
+function astro(cx,cy,r){
+  let o=`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r*3.2)}" fill="${ORO2}" opacity=".08"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r*2)}" fill="${ORO2}" opacity=".16"/>`;
+  for(let i=0;i<16;i++){const a=i*Math.PI/8+Math.PI/16,L=r*(i%2?1.6:2.5);o+=`<line x1="${f(cx+Math.cos(a)*r*1.05)}" y1="${f(cy+Math.sin(a)*r*1.05)}" x2="${f(cx+Math.cos(a)*L)}" y2="${f(cy+Math.sin(a)*L)}" stroke="${ORO2}" stroke-width="${f(r*.07)}" stroke-linecap="round" opacity=".75"/>`}
+  return o+estrella(cx,cy,r,ORO)+estrella(cx,cy,r*.52,ORO2);
+}
+function copo(cx,cy,r,col,op){
+  let s=`<g stroke="${col}" stroke-width="${f(r*.13)}" stroke-linecap="round" opacity="${op}">`;
+  for(let i=0;i<6;i++){
+    const a=i*Math.PI/3;s+=`<line x1="${f(cx)}" y1="${f(cy)}" x2="${f(cx+r*Math.cos(a))}" y2="${f(cy+r*Math.sin(a))}"/>`;
+    const mx=cx+r*.55*Math.cos(a),my=cy+r*.55*Math.sin(a);
+    for(const d of [-.65,.65]){const b=a+d;s+=`<line x1="${f(mx)}" y1="${f(my)}" x2="${f(mx+r*.32*Math.cos(b))}" y2="${f(my+r*.32*Math.sin(b))}"/>`}
+  }
+  return s+'</g>';
+}
+function nieve(seed,zonas,col,op,rmin=.18,rvar=.3){
+  const r=rng(seed);let s='';
+  for(const [x0,y0,x1,y1,n] of zonas)for(let i=0;i<n;i++)s+=`<circle cx="${f(x0+r()*(x1-x0))}" cy="${f(y0+r()*(y1-y0))}" r="${f(rmin+r()*rvar)}" fill="${col}" opacity="${f(op*(.45+r()*.55))}"/>`;
+  return s;
+}
+function foco(x,y,s,col){
+  return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(1.9*s)}" fill="${col}" opacity=".14"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(1.05*s)}" fill="${col}" opacity=".3"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(.52*s)}" fill="${col}"/><circle cx="${f(x-.16*s)}" cy="${f(y-.16*s)}" r="${f(.17*s)}" fill="#fff" opacity=".9"/>`;
+}
+function luces(p0,p1,p2,n,s,cable='#0B2016',anim=false,off=0){
+  let o=`<path d="${curva(p0,p1,p2)}" stroke="${cable}" stroke-width="${f(.2*s)}" fill="none" opacity=".85"/>`;
+  for(let i=0;i<n;i++){
+    const [x,y]=q(p0,p1,p2,(i+.5)/n),c=LUCES[(i+off)%LUCES.length];
+    o+=anim?`<g class="tw" style="animation-delay:${((i*.37+off*.21)%2.4).toFixed(2)}s">${foco(x,y+.45*s,s,c)}</g>`:foco(x,y+.45*s,s,c);
+  }
+  return o;
+}
+function guirnalda(p0,p1,p2,s,seed,dens=1){
+  const r=rng(seed),c=[[],[],[],[],[]],n=Math.round(55*dens);
+  for(let i=0;i<=n;i++){
+    const [x,y]=q(p0,p1,p2,i/n);
+    for(let k=0;k<10;k++){
+      const a=r()*Math.PI*2,L=(1+r()*1.7)*s,x0=x+(r()-.5)*1.7*s,y0=y+(r()-.5)*1.3*s;
+      c[Math.min(4,Math.floor(r()*5))].push(`M${f(x0)} ${f(y0)}l${f(Math.cos(a)*L)} ${f(Math.sin(a)*L)}`);
+    }
+  }
+  return `<path d="${curva(p0,p1,p2)}" stroke="#0E2A1B" stroke-width="${f(2.4*s)}" fill="none" stroke-linecap="round"/>`+agujas(c,s);
+}
+function gancho(cx,top,y,s){return top==null?'':`<line x1="${f(cx)}" y1="${f(top)}" x2="${f(cx)}" y2="${f(y)}" stroke="${ORO}" stroke-width="${f(.16*s)}"/>`}
+function bola(cx,cy,r,col,top,tipo=0){
+  const acc=col===ORO?CREMA:ORO;
+  let o=gancho(cx,top,cy-r*1.1,r*.7);
+  o+=`<rect x="${f(cx-r*.3)}" y="${f(cy-r*1.22)}" width="${f(r*.6)}" height="${f(r*.32)}" rx="${f(r*.08)}" fill="${ORO}"/>`;
+  o+=`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${col}"/>`;
+  if(tipo===0)o+=`<path d="M${f(cx-r*.97)} ${f(cy-r*.12)}Q${f(cx)} ${f(cy+r*.32)} ${f(cx+r*.97)} ${f(cy-r*.12)}" fill="none" stroke="${acc}" stroke-width="${f(r*.16)}"/><path d="M${f(cx-r*.85)} ${f(cy+r*.42)}Q${f(cx)} ${f(cy+r*.85)} ${f(cx+r*.85)} ${f(cy+r*.42)}" fill="none" stroke="${acc}" stroke-width="${f(r*.08)}"/>`;
+  else if(tipo===1)for(const [dx,dy] of [[-.45,-.2],[.4,-.35],[0,.15],[-.3,.55],[.45,.45],[.05,-.65]])o+=`<circle cx="${f(cx+dx*r)}" cy="${f(cy+dy*r)}" r="${f(r*.13)}" fill="${acc}"/>`;
+  else o+=estrella(cx,cy+r*.06,r*.55,acc);
+  o+=`<path d="M${f(cx+r*.15)} ${f(cy+r*.97)}A${f(r)} ${f(r)} 0 0 0 ${f(cx+r*.97)} ${f(cy+r*.15)}" fill="none" stroke="#000" stroke-width="${f(r*.14)}" opacity=".16"/>`;
+  o+=`<path d="M${f(cx-r*.6)} ${f(cy-r*.42)}A${f(r*.72)} ${f(r*.72)} 0 0 1 ${f(cx-r*.02)} ${f(cy-r*.74)}" fill="none" stroke="#fff" stroke-width="${f(r*.15)}" stroke-linecap="round" opacity=".6"/>`;
+  return o;
+}
+function campana(cx,cy,h,col,top){
+  const w=h*.95;let o=gancho(cx,top,cy,h/3);
+  o+=`<path d="M${f(cx)} ${f(cy)}C${f(cx-w*.42)} ${f(cy)} ${f(cx-w*.36)} ${f(cy+h*.55)} ${f(cx-w*.5)} ${f(cy+h*.84)}L${f(cx+w*.5)} ${f(cy+h*.84)}C${f(cx+w*.36)} ${f(cy+h*.55)} ${f(cx+w*.42)} ${f(cy)} ${f(cx)} ${f(cy)}Z" fill="${col}"/>`;
+  o+=`<rect x="${f(cx-w*.56)}" y="${f(cy+h*.79)}" width="${f(w*1.12)}" height="${f(h*.12)}" rx="${f(h*.06)}" fill="${col}"/>`;
+  o+=`<circle cx="${f(cx)}" cy="${f(cy+h*.97)}" r="${f(h*.11)}" fill="${ROJO2}"/>`;
+  o+=`<path d="M${f(cx-w*.17)} ${f(cy+h*.2)}Q${f(cx-w*.24)} ${f(cy+h*.5)} ${f(cx-w*.34)} ${f(cy+h*.7)}" stroke="#fff" stroke-width="${f(h*.07)}" fill="none" opacity=".5" stroke-linecap="round"/>`;
+  o+=`<ellipse cx="${f(cx-h*.22)}" cy="${f(cy-h*.02)}" rx="${f(h*.22)}" ry="${f(h*.12)}" transform="rotate(-20 ${f(cx-h*.22)} ${f(cy-h*.02)})" fill="${ROJO}"/><ellipse cx="${f(cx+h*.22)}" cy="${f(cy-h*.02)}" rx="${f(h*.22)}" ry="${f(h*.12)}" transform="rotate(20 ${f(cx+h*.22)} ${f(cy-h*.02)})" fill="${ROJO}"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(h*.08)}" fill="${ROJO2}"/>`;
+  return o;
+}
+function baston(x,y,h){
+  const r=h*.22,d=`M${f(x)} ${f(y+h)}L${f(x)} ${f(y+r)}A${f(r)} ${f(r)} 0 0 1 ${f(x+2*r)} ${f(y+r)}L${f(x+2*r)} ${f(y+r*1.7)}`;
+  return `<path d="${d}" stroke="#FFF8EC" stroke-width="${f(h*.15)}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${ROJO}" stroke-width="${f(h*.15)}" fill="none" stroke-dasharray="${f(h*.07)} ${f(h*.08)}"/>`;
+}
+const HOJA='M0 0Q1.3-2.4 2.4-1.1Q3.4-3.1 5-1.7Q6.5-3.2 7.6-1.4Q9.2-2 10 0Q9.2 2 7.6 1.4Q6.5 3.2 5 1.7Q3.4 3.1 2.4 1.1Q1.3 2.4 0 0Z';
+function acebo(cx,cy,sc,rot,hoja='#2E6B48',baya=ROJO){
+  const h=a=>`<g transform="rotate(${a})"><path d="${HOJA}" fill="${hoja}"/><path d="M.4 0L9.4 0" stroke="rgba(255,255,255,.3)" stroke-width=".25"/></g>`;
+  const b=(x,y)=>`<circle cx="${x}" cy="${y}" r="1.15" fill="${baya}"/><circle cx="${x-.35}" cy="${y-.35}" r=".35" fill="#fff" opacity=".55"/>`;
+  return `<g transform="translate(${f(cx)} ${f(cy)}) rotate(${rot}) scale(${sc})">${h(-160)}${h(-20)}${h(-95)}${b(-1,.9)}${b(1.1,1)}${b(0,-.5)}</g>`;
+}
+function regalo(x,y,w,h,caja,cinta,puntos){
+  const cx=x+w/2;let o=`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx=".3" fill="${caja}"/>`;
+  if(puntos){const r=rng(Math.round(x*7+y));for(let i=0;i<Math.round(w*h/2.2);i++)o+=`<circle cx="${f(x+.4+r()*(w-.8))}" cy="${f(y+h*.25+r()*(h*.7))}" r=".22" fill="${puntos}" opacity=".9"/>`}
+  o+=`<rect x="${f(x-.3)}" y="${f(y)}" width="${f(w+.6)}" height="${f(h*.24)}" rx=".2" fill="${caja}"/><rect x="${f(x-.3)}" y="${f(y+h*.24-.15)}" width="${f(w+.6)}" height=".3" fill="#000" opacity=".15"/>`;
+  o+=`<rect x="${f(cx-.45)}" y="${f(y)}" width=".9" height="${f(h)}" fill="${cinta}"/>`;
+  o+=`<ellipse cx="${f(cx-1.15)}" cy="${f(y-.65)}" rx="1.25" ry=".72" transform="rotate(-22 ${f(cx-1.15)} ${f(y-.65)})" fill="none" stroke="${cinta}" stroke-width=".5"/><ellipse cx="${f(cx+1.15)}" cy="${f(y-.65)}" rx="1.25" ry=".72" transform="rotate(22 ${f(cx+1.15)} ${f(y-.65)})" fill="none" stroke="${cinta}" stroke-width=".5"/><circle cx="${f(cx)}" cy="${f(y-.3)}" r=".5" fill="${cinta}"/>`;
+  return o;
+}
+function arbol(cx,top,base,hw,s,seed){
+  const r=rng(seed),H=base-top,N=4,tiers=[];let o='';
+  for(let k=0;k<N;k++)tiers.push([top+H*k/N*.82,top+H*(k+1)/N,hw*(.32+.68*(k+1)/N)]);
+  for(let k=N-1;k>=0;k--){
+    const [tt,tb,w]=tiers[k];
+    o+=`<path d="M${f(cx)} ${f(tt)}L${f(cx+w)} ${f(tb)}Q${f(cx)} ${f(tb+2.6*s)} ${f(cx-w)} ${f(tb)}Z" fill="#0F2E1E"/>`;
+    const c=[[],[],[],[],[]];
+    for(let y=tt+.6*s;y<tb+1.3*s;y+=.55*s){
+      const p=Math.min(1,(y-tt)/(tb-tt)),wy=w*p,n=Math.max(2,Math.round(wy*2.5/s));
+      for(let i=0;i<n;i++){
+        const x=cx+(r()*2-1)*wy*.98,dir=x<cx?-1:1,dx=dir*(.5+r()*1.3)*s,dy=(.45+r()*1.1)*s;
+        const ci=Math.max(0,Math.min(4,Math.floor(r()*3)+(x<cx?1:0)+(p<.45?1:0)-(p>.9?1:0)));
+        c[ci].push(`M${f(x)} ${f(y)}l${f(dx)} ${f(dy)}`);
+      }
+    }
+    o+=agujas(c,s);
+  }
+  return {svg:o,tiers};
+}
+function colinas(x0,x1,y,cols,seed,s,fondo){
+  const r=rng(seed);let o='';
+  cols.forEach((c,i)=>{
+    const yy=y+i*3*s,W=x1-x0,k=3;let d=`M${f(x0)} ${f(yy+r()*3*s)}`;
+    for(let j=1;j<=k;j++)d+=`Q${f(x0+W*(j-.5)/k)} ${f(yy-(1+r()*3)*s)} ${f(x0+W*j/k)} ${f(yy+r()*2*s)}`;
+    o+=`<path d="${d}L${f(x1)} ${f(fondo)}L${f(x0)} ${f(fondo)}Z" fill="${c}"/>`;
+  });
+  return o;
+}
+function pino(cx,base,h,col,cap){
+  let o=`<rect x="${f(cx-h*.05)}" y="${f(base-h*.13)}" width="${f(h*.1)}" height="${f(h*.15)}" fill="#5A3B22"/>`;
+  for(let i=0;i<3;i++){
+    const tt=base-h+i*h*.26,tb=base-h*.1-(2-i)*h*.22,w=h*(.2+i*.11);
+    o+=`<path d="M${f(cx)} ${f(tt)}L${f(cx+w)} ${f(tb)}L${f(cx-w)} ${f(tb)}Z" fill="${col}"/>`;
+    if(cap)o+=`<path d="M${f(cx)} ${f(tt)}L${f(cx+w*.4)} ${f(tt+(tb-tt)*.4)}Q${f(cx)} ${f(tt+(tb-tt)*.5)} ${f(cx-w*.4)} ${f(tt+(tb-tt)*.4)}Z" fill="${cap}"/>`;
+  }
+  return o;
+}
+function casa(x,base,w,s,pared='#A8323F'){
+  const h=w*.7,t=base-h;
+  return `<rect x="${f(x+w*.68)}" y="${f(t-w*.42)}" width="${f(w*.14)}" height="${f(w*.3)}" fill="#4A2323"/>`+
+  `<rect x="${f(x)}" y="${f(t)}" width="${f(w)}" height="${f(h)}" fill="${pared}"/>`+
+  `<path d="M${f(x-w*.12)} ${f(t+.01)}L${f(x+w/2)} ${f(t-w*.48)}L${f(x+w*1.12)} ${f(t+.01)}Z" fill="#5B2A2A"/>`+
+  `<path d="M${f(x-w*.14)} ${f(t+.2*s)}L${f(x+w/2)} ${f(t-w*.5)}L${f(x+w*1.14)} ${f(t+.2*s)}Q${f(x+w*.85)} ${f(t-w*.1)} ${f(x+w/2)} ${f(t-w*.3)}Q${f(x+w*.15)} ${f(t-w*.1)} ${f(x-w*.14)} ${f(t+.2*s)}Z" fill="${CREMA}"/>`+
+  foco(x+w*.3,t+h*.38,s*.7,ORO2)+
+  `<rect x="${f(x+w*.18)}" y="${f(t+h*.26)}" width="${f(w*.24)}" height="${f(w*.22)}" fill="${ORO2}"/><path d="M${f(x+w*.3)} ${f(t+h*.26)}V${f(t+h*.26+w*.22)}M${f(x+w*.18)} ${f(t+h*.26+w*.11)}H${f(x+w*.42)}" stroke="${pared}" stroke-width="${f(w*.03)}"/>`+
+  `<rect x="${f(x+w*.58)}" y="${f(t+h*.4)}" width="${f(w*.22)}" height="${f(h*.6)}" rx="${f(w*.05)}" fill="#3B1C1C"/>`;
+}
+function cinta(x0,x1,y,h,txt,id,o){
+  const m=(x0+x1)/2,sc=o.s||1,b=1.4*sc,t=3.4*sc,cv=1.8*sc;
+  let s='';
+  for(const [e,dir] of [[x0,-1],[x1,1]]){
+    const xi=e-dir*sc,xo=e+dir*t;
+    s+=`<path d="M${f(xi)} ${f(y+b)}L${f(xo)} ${f(y+b)}L${f(e+dir*t*.5)} ${f(y+b+h/2)}L${f(xo)} ${f(y+b+h)}L${f(xi)} ${f(y+b+h)}Z" fill="${o.dark}"/>`;
+    s+=`<path d="M${f(e)} ${f(y+h)}L${f(xi)} ${f(y+h)}L${f(xi)} ${f(y+b+h)}Z" fill="#000" opacity=".35"/>`;
+  }
+  s+=`<path d="M${f(x0)} ${f(y)}Q${f(m)} ${f(y-cv)} ${f(x1)} ${f(y)}L${f(x1)} ${f(y+h)}Q${f(m)} ${f(y+h-cv)} ${f(x0)} ${f(y+h)}Z" fill="${o.col}"/>`;
+  s+=`<path d="M${f(x0+.8*sc)} ${f(y+.75*sc)}Q${f(m)} ${f(y-cv+.75*sc)} ${f(x1-.8*sc)} ${f(y+.75*sc)}M${f(x0+.8*sc)} ${f(y+h-.75*sc)}Q${f(m)} ${f(y+h-cv-.75*sc)} ${f(x1-.8*sc)} ${f(y+h-.75*sc)}" stroke="${ORO}" stroke-width="${f(.2*sc)}" fill="none"/>`;
+  const by=y+h*.5+o.size*.3;
+  s+=`<path id="${id}" d="M${f(x0-6*sc)} ${f(by)}Q${f(m)} ${f(by-cv)} ${f(x1+6*sc)} ${f(by)}" fill="none"/>`;
+  s+=`<text font-size="${o.size}" font-family="${o.font}" fill="${o.tc}" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${txt}</textPath></text>`;
+  return s;
+}
+return {f,rng,q,ORO,ORO2,ROJO,ROJO2,CREMA,VERDES,estrella,astro,copo,nieve,foco,luces,guirnalda,bola,campana,baston,acebo,regalo,arbol,colinas,pino,casa,cinta};
+})();
+try{
+const A=ARTE,{ORO,ROJO,CREMA}=A,$=id=>document.getElementById(id);
+// guirnalda del encabezado
+{
+  const p0=[-20,6],p1=[180,48],p2=[380,6];
+  let s='';
+  const hang=[[.12,18,'b',ROJO,0,8.5],[.255,13,'c',ORO],[.375,15,'b',CREMA,1,7],[.5,11,'c',ORO],[.625,15,'b',ROJO,2,7],[.745,13,'b',ORO,1,7.5],[.88,18,'c',ORO]];
+  for(const [t,l,k,c,tp,r] of hang){const [x,y]=A.q(p0,p1,p2,t);s+=k==='b'?A.bola(x,y+l,r,c,y,tp):A.campana(x,y+l-5,12,c,y)}
+  s+=A.guirnalda(p0,p1,p2,3.3,31,2.6);
+  s+=A.luces([p0[0],p0[1]+4],[p1[0],p1[1]+4],[p2[0],p2[1]+4],16,2.9,'#0B2016',true);
+  $('guirnalda').innerHTML=s;
+}
+// moño de la tarjeta
+$('mono').innerHTML=`<path d="M42 30C30 10 8 6 6 18c-2 11 16 14 36 12z" fill="${ROJO}"/><path d="M42 30C54 10 76 6 78 18c2 11-16 14-36 12z" fill="${ROJO}"/><path d="M12 17c6-4 18-1 26 9M72 17c-6-4-18-1-26 9" stroke="#8E1A2C" stroke-width="2" fill="none" opacity=".6"/><path d="M38 31l-10 20 7-3 5 4 2-20zM46 31l10 20-7-3-5 4-2-20z" fill="#A82236"/><ellipse cx="42" cy="29" rx="7" ry="6" fill="#8E1A2C"/><ellipse cx="40" cy="27" rx="2.4" ry="1.4" fill="#fff" opacity=".35"/>`;
+// íconos
+const COL={rojo:ROJO,oro:ORO,verde:'#2E6B48',crema:'#F4ECDC'};
+for(const sv of document.querySelectorAll('svg[data-icono]')){
+  const k=sv.dataset.icono;
+  if(k==='acebo')sv.innerHTML=A.acebo(19,17,1.55,0);
+  else if(k==='regalo')sv.innerHTML=`<g transform="translate(9 3) scale(2.6)">${A.regalo(0,3.5,7.6,6.4,'#2E6B48',ORO,'#FBF3E2')}</g>`;
+  else if(k==='estrella')sv.innerHTML=A.estrella(19,15,11,ORO)+A.estrella(19,15,5,'#F0D08C');
+  else if(k==='bola'){const c=COL[sv.dataset.c]||ROJO;sv.innerHTML=A.bola(15,22,10.5,c,0,{rojo:0,oro:1,verde:2,crema:0}[sv.dataset.c]||0)}
+}
+// pueblito del pie
+{
+  let s=`<defs><linearGradient id="nc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#285A40"/><stop offset="1" stop-color="#0D241A"/></linearGradient></defs><path d="M-10 34Q45 18 100 28T200 24T300 26T370 22V100H-10Z" fill="url(#nc)"/>`;
+  s+=A.nieve(5,[[0,30,360,70,40]],'#FFF4D6',.8,.4,.6);
+  s+=A.estrella(300,40,3.2,'#F0D08C')+A.estrella(62,46,2.2,'#F0D08C');
+  s+=A.colinas(-10,370,72,['#B9C9CF','#DCE6E8','#F6F8F6'],8,3,120);
+  for(const [x,b,h] of [[22,84,22],[38,88,15],[96,82,18],[252,84,20],[312,80,24],[334,88,14]])s+=A.pino(x,b,h,'#1F4F35','#F6F8F6');
+  s+=A.casa(140,88,18,2.6)+A.casa(176,86,14,2.6,'#2E6B48')+A.casa(205,90,16,2.6);
+  s+=A.nieve(12,[[0,60,360,100,40]],'#FFFFFF',.9,.5,.7);
+  $('pueblo').innerHTML=s;
+}
+// nieve que cae
+{
+  const c=$('copos'),r=A.rng(77);let h='';
+  for(let i=0;i<34;i++){const sz=2+r()*4;h+=`<i style="left:${(r()*100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;opacity:${(.35+r()*.5).toFixed(2)};--dx:${((r()-.5)*80).toFixed(0)}px;animation-duration:${(9+r()*10).toFixed(1)}s;animation-delay:-${(r()*18).toFixed(1)}s"></i>`}
+  c.innerHTML=h;
+}
+}catch(e){}
+</script>
+</body>
+</html>

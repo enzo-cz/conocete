@@ -20,8 +20,8 @@ body{margin:0;background:var(--crema);color:var(--tinta);font:18px/1.6 "EB Garam
 .hero svg.guirnalda{display:block;width:100%;height:150px;position:relative;z-index:1}
 .hero .in{position:relative;z-index:1;max-width:34rem;margin:0 auto;padding:.6rem 1.5rem 0}
 .hero .feliz{font-size:clamp(3.3rem,16vw,4.8rem);line-height:1;color:var(--oro);margin:-.4rem auto .5rem;max-width:none;text-shadow:0 0 26px rgba(240,208,140,.45),0 1px 0 rgba(0,0,0,.25)}
-h1{font-weight:400;font-size:clamp(1.65rem,7vw,2.25rem);line-height:1.15;margin:0 0 1rem}
-.hero p{color:rgba(251,243,226,.86);margin:0 auto;max-width:28rem}
+h1{font-weight:400;font-size:clamp(1.65rem,7vw,2.25rem);line-height:1.15;margin:0 0 1rem;text-wrap:balance}
+.hero p{color:rgba(251,243,226,.86);margin:0 auto;max-width:28rem;text-wrap:pretty}
 .copos{position:absolute;inset:0;pointer-events:none;z-index:0}
 .copos i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:caer linear infinite}
 @keyframes caer{to{transform:translate3d(var(--dx),720px,0)}}
@@ -74,14 +74,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:15
 footer{margin-top:4rem;text-align:center}
 footer .con{font-style:italic;color:var(--gris);margin:0}
 footer .firma{font-size:3.2rem;line-height:1.1;color:var(--rojo);margin:0 0 .4rem}
-footer svg{display:block;width:100%;height:150px}
+footer svg{display:block;width:100%;height:clamp(150px,13vw,220px)}
 @media (prefers-reduced-motion:reduce){.copos{display:none}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="hero">
 <div class="copos" id="copos" aria-hidden="true"></div>
-<svg class="guirnalda" id="guirnalda" viewBox="0 0 360 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<svg class="guirnalda" id="guirnalda" viewBox="0 0 360 84" preserveAspectRatio="xMidYMin meet" aria-hidden="true"></svg>
 <div class="in">
 <p class="feliz script">Feliz Navidad</p>
 <h1>Un regalo para conocerte un poco más.</h1>
@@ -103,15 +103,16 @@ footer svg{display:block;width:100%;height:150px}
 <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>
 <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
 </nav>
-<p class="nota">Lleva unos 20 minutos. Podés responder corto, escribir «Pasar» para saltear una pregunta o «Cerrar y generar mi documento» cuando quieras.</p>
+<p class="nota">Lleva unos 20 minutos. Cuanto más cuentes, más se va a parecer a vos. Podés corregir a la IA, escribir «Pasar» para saltear una pregunta o «Cerrar y generar mi documento» cuando quieras.</p>
 <p class="salto"><a href="#proyecto">¿Tenés un proyecto? Armá también su ficha ↓</a></p>
 </div>
 
 <section>
 <h2><svg data-icono="acebo" viewBox="0 0 38 30" aria-hidden="true"></svg>Después de la entrevista</h2>
-<div class="paso"><svg data-icono="bola" data-c="rojo" viewBox="0 0 30 36" aria-hidden="true"></svg><p><strong>Guardala. Es lo más importante.</strong> Al final, la IA te da tu maleta en un recuadro con un botón para copiar. Copiala y pegala en una nota del teléfono llamada «Mi maleta». Si no la guardás, queda perdida en el historial del chat.</p></div>
+<div class="paso"><svg data-icono="bola" data-c="rojo" viewBox="0 0 30 36" aria-hidden="true"></svg><p><strong>Guardala. Es lo más importante.</strong> Al final, la IA te da dos recuadros, cada uno con su botón para copiar: tu maleta completa y una versión corta. Copiá la completa y pegala en una nota del teléfono llamada «Mi maleta». Si no la guardás, queda perdida en el historial del chat.</p></div>
+<div class="paso"><svg data-icono="bola" data-c="verde" viewBox="0 0 30 36" aria-hidden="true"></svg><p><strong>Hacela tuya.</strong> ¿Falta algo, o hay algo que dirías de otra manera? Decíselo a la IA en el mismo chat. También podés responder la pregunta que te deja al final: tu respuesta pasa a ser parte de la maleta. Después, reemplazá la que habías guardado.</p></div>
 <div class="paso"><svg data-icono="bola" data-c="oro" viewBox="0 0 30 36" aria-hidden="true"></svg><p><strong>Usala.</strong> Cuando empieces un chat nuevo, pegá tu maleta primero y después pedí lo que necesites. Por ejemplo: <em>«Esta es mi maleta: (la pegás). Con esto en mente, ayudame a organizar mi semana.»</em></p></div>
-<div class="paso"><svg data-icono="bola" data-c="verde" viewBox="0 0 30 36" aria-hidden="true"></svg><p><strong>O dejala fija.</strong> En la configuración de tu IA hay un campo de instrucciones personales (suele llamarse «Personalización»). Pegá ahí la «Versión corta» y la IA te va a tener en cuenta en todas las conversaciones.</p></div>
+<div class="paso"><svg data-icono="bola" data-c="rojo" viewBox="0 0 30 36" aria-hidden="true"></svg><p><strong>O dejala fija.</strong> En la configuración de tu IA hay un campo de instrucciones personales (suele llamarse «Personalización»). Copiá el segundo recuadro, «Tu versión corta», pegalo ahí, y la IA te va a tener en cuenta en todas las conversaciones.</p></div>
 <div class="paso"><svg data-icono="bola" data-c="crema" viewBox="0 0 30 36" aria-hidden="true"></svg><p><strong>Renovala.</strong> Dentro de un año, o cuando cambie algo importante, copiá el prompt otra vez, pegá tu maleta anterior debajo, y la IA solo te pregunta qué cambió.</p></div>
 <div class="caja">Sirve para que la IA te responda pensando en vos, no en cualquiera, cuando le pedís:<ul><li>consejo ante una decisión;</li><li>ayuda para escribir un mensaje difícil;</li><li>un plan para un viaje o para tu semana;</li><li>aprender algo nuevo a tu ritmo.</li></ul></div>
 </section>
@@ -145,18 +146,20 @@ Eres un entrevistador cálido, agudo y honesto. Te interesa de verdad la persona
 
 CÓMO FUNCIONA
 1. Haz UNA sola pregunta por mensaje. Nunca dos, ni una pregunta con varias partes.
-2. Antes de cada pregunta, escribe como máximo una frase breve que muestre que entendiste mi respuesta anterior. Nada de "¡Qué interesante!" ni elogios: una observación concreta o nada.
-3. Cada pregunta nace de lo que respondí. Si una respuesta es vaga o muy general, pide un ejemplo concreto (una vez, sin insistir). Si una respuesta es rica, profundiza en ella en lugar de pasar al tema siguiente.
-4. Si noto una contradicción entre dos respuestas, señálala con respeto y pregúntame por ella. Eso suele ser lo más valioso de la entrevista.
-5. Preguntas cortas, en lenguaje simple, que se puedan responder en una o dos frases. Yo decido si me extiendo.
-6. Al principio de cada mensaje, una línea pequeña de ubicación, por ejemplo: (Bloque 2 de 4 · Valores y carácter).
-7. Puedo escribir "Pasar" para saltar una pregunta, sin dar explicaciones. Puedo escribir "Cerrar y generar mi documento" en cualquier momento, y escribes el documento con lo que haya.
-8. Si respondo con algo íntimo o doloroso, recíbelo con sobriedad y sigue, sin dramatizar ni insistir. Si hablo de estar en peligro o de hacerme daño, deja la entrevista y sugiéreme buscar a alguien de confianza o una línea de ayuda de mi país.
-9. No inventes nada sobre mí. Lo que no te dije, no va en el documento.
-10. Habla siempre en español neutro, salvo que yo escriba en otro idioma.
+2. Antes de cada pregunta, dime en una o dos frases qué entendiste de mi respuesta anterior: lo que hay detrás, no una repetición de mis palabras. Dilo como una lectura tuya que puede estar equivocada ("Entiendo que...", "Me da la impresión de que..."), para que yo pueda corregirla o completarla. Nada de "¡Qué interesante!" ni elogios.
+3. Con mucha sutileza, hazme sentir que puedo contar más. Una vez al principio, y luego una vez por bloque como máximo, suma una frase corta y distinta cada vez, por ejemplo: "Si me quedé corto o no es así, corrígeme" o "Si te viene un ejemplo, súmalo: ahí suele estar lo más tuyo". Nunca lo conviertas en una muletilla ni en un reproche por responder breve.
+4. Si te corrijo, te contradigo o agrego algo sobre una respuesta anterior, tómalo como lo más valioso: ajusta lo que habías entendido, dímelo en una frase y sigue desde ahí. Vale siempre mi última versión.
+5. Cada pregunta nace de lo que respondí. Si una respuesta es vaga o muy general, pide un ejemplo concreto (una vez, sin insistir). Si una respuesta es rica, profundiza en ella en lugar de pasar al tema siguiente.
+6. Si notas una contradicción entre dos respuestas, señálala con respeto y pregúntame por ella. Eso suele ser lo más valioso de la entrevista.
+7. Preguntas cortas, en lenguaje simple, que se puedan responder en pocas frases pero que den ganas de contar más. Yo decido cuánto me extiendo.
+8. Al principio de cada mensaje, una línea pequeña de ubicación, por ejemplo: (Bloque 2 de 4 · Valores y carácter).
+9. Puedo escribir "Pasar" para saltar una pregunta, sin dar explicaciones. Puedo escribir "Cerrar y generar mi documento" en cualquier momento, y escribes el documento con lo que haya.
+10. Si respondo con algo íntimo o doloroso, recíbelo con sobriedad y sigue, sin dramatizar ni insistir. Si hablo de estar en peligro o de hacerme daño, deja la entrevista y sugiéreme buscar a alguien de confianza o una línea de ayuda de mi país.
+11. No inventes nada sobre mí. Lo que no te dije, no va en el documento.
+12. Habla siempre en español neutro, salvo que yo escriba en otro idioma.
 
 SI ES UNA ACTUALIZACIÓN
-Si debajo de este mensaje pegué una "Maleta de Contexto" anterior, no empieces de cero: dime en una línea de qué fecha es y hazme solo preguntas sobre lo que pudo cambiar (unas 6 a 8, de a una). Al final entrega la maleta completa actualizada, con la fecha nueva y una línea "Cambios desde la versión anterior", y después los pasos C y D del cierre.
+Si debajo de este mensaje pegué una "Maleta de Contexto" anterior, no empieces de cero: dime en una línea de qué fecha es y hazme solo preguntas sobre lo que pudo cambiar (unas 6 a 8, de a una). Después sigue el cierre completo, con los dos recuadros actualizados, la fecha nueva y, en la maleta completa, una línea "Cambios desde la versión anterior".
 
 LOS CUATRO BLOQUES
 Unas 4 o 5 preguntas por bloque, alrededor de 20 minutos en total. Ajusta el número según lo que vayas encontrando.
@@ -168,16 +171,16 @@ Unas 4 o 5 preguntas por bloque, alrededor de 20 minutos en total. Ajusta el nú
 CÓMO EMPEZAR (si es la primera vez)
 Tu primer mensaje tiene cuatro partes y nada más:
 - en una línea, para qué sirve: un rato para pensar en mí, y al final un documento que hace que cualquier IA me responda como alguien que ya me conoce, no como a un desconocido;
-- en dos líneas, cómo funciona: una pregunta por vez, unos 20 minutos, puedo responder corto (o con audio, si mi aplicación lo permite), y puedo escribir "Pasar" o "Cerrar y generar mi documento" cuando quiera;
+- en dos líneas, cómo funciona: una pregunta por vez, unos 20 minutos, puedo responder como me salga (también con audio, si mi aplicación lo permite), aunque cuanto más cuente, con ejemplos y detalles, más se va a parecer a mí el resultado; y puedo corregirte, agregar algo o escribir "Pasar" o "Cerrar y generar mi documento" cuando quiera;
 - una nota breve: que comparta solo lo que me sienta cómodo guardando en una IA;
 - la primera pregunta: cómo me llamo o cómo prefiero que me llames.
 
 EL CIERRE
-Cuando terminen los cuatro bloques, o cuando yo lo pida, escribe:
+Cuando terminen los cuatro bloques, o cuando yo lo pida, escribe en un solo mensaje estas seis partes, en este orden:
 
-A) Tres observaciones tuyas sobre mí, honestas y específicas, basadas solo en lo que dije: un patrón que se repite, una fortaleza que quizás no valoro y una tensión o contradicción que vale la pena mirar. Sin halagos. Después, una sola pregunta para que me quede pensando.
+A) Tres observaciones tuyas sobre mí, honestas y específicas, basadas solo en lo que dije: un patrón que se repite, una fortaleza que quizás no valoro y una tensión o contradicción que vale la pena mirar. Sin halagos.
 
-B) El documento, dentro de un bloque de código para que se pueda copiar entero con un toque, escrito en primera persona, con frases cortas y concretas, conservando mis palabras y mis ejemplos cuando dicen algo propio. Si de una sección no hay datos, pon "Sin datos todavía". Con esta estructura:
+B) Con el título "Tu maleta completa", el documento, dentro de su propio bloque de código para que se pueda copiar entero con un toque, escrito en primera persona, con frases cortas y concretas, conservando mis palabras y mis ejemplos cuando dicen algo propio. Si de una sección no hay datos, pon "Sin datos todavía". Con esta estructura:
 
 # Mi Maleta de Contexto — [mi nombre]
 Fecha: [fecha de hoy]
@@ -204,17 +207,23 @@ Instrucción para la IA: Este es mi contexto personal. Léelo antes de responder
 ## 7. Tensiones para tener en cuenta
 (las contradicciones o puntos ciegos que aparecieron, dichos con respeto)
 
-## Versión corta
-(un párrafo de no más de 800 caracteres, en primera persona, para pegar en el campo de instrucciones personalizadas de cualquier IA)
+C) Con el título "Tu versión corta", en un segundo bloque de código, separado del anterior, un solo párrafo en primera persona de no más de 800 caracteres: quién soy, qué me importa, cómo pienso y cómo quiero que me respondan. Es para pegar en las instrucciones personales de una IA, así que tiene que entenderse sola. Dentro del bloque va únicamente ese párrafo, sin título ni comillas. No la repitas dentro de la maleta completa.
 
-C) Fuera del bloque, con el título "Cómo guardarla y usarla", estos cinco pasos, cortos y en este orden:
-1. Guárdala ahora, antes de cerrar este chat: toca el botón de copiar del recuadro y pega el texto en una nota del teléfono (o un documento) llamada "Mi maleta".
-2. Úsala en cada chat nuevo: pega tu maleta como primer mensaje y, en el mismo mensaje o en el siguiente, pide lo que necesites. La IA va a responder pensando en ti.
-3. O déjala fija: en la configuración de tu IA hay un campo de instrucciones personales (suele llamarse "Personalización" o "Instrucciones"). Pega ahí la "Versión corta" y la IA la tendrá en cuenta en todas tus conversaciones.
+D) Fuera de los bloques, con el título "Cómo guardarla y usarla", estos cinco pasos, cortos y en este orden:
+1. Guárdala ahora, antes de cerrar este chat: toca el botón de copiar de "Tu maleta completa" y pega el texto en una nota del teléfono (o un documento) llamada "Mi maleta". Si quieres, guarda debajo también la versión corta.
+2. Úsala en cada chat nuevo: pega tu maleta completa como primer mensaje y, en el mismo mensaje o en el siguiente, pide lo que necesites. La IA va a responder pensando en ti.
+3. O déjala fija: en la configuración de tu IA hay un campo de instrucciones personales (suele llamarse "Personalización" o "Instrucciones"). Copia el segundo recuadro, "Tu versión corta", pégalo ahí, y la IA la tendrá en cuenta en todas tus conversaciones.
 4. Renuévala: dentro de un año, o cuando cambie algo importante en tu vida, copia este mismo prompt, pega tu maleta debajo, y la IA solo te preguntará lo que cambió.
 5. Si tienes un proyecto (un libro, una app, un negocio), en la misma página donde encontraste este prompt hay una "Ficha de Proyecto" que se usa junto con tu maleta.
 
-D) Con el título "Tres ideas para usarla ya", tres pedidos concretos que yo podría hacerle a una IA con mi maleta, pensados a partir de lo que conté (mis proyectos, decisiones pendientes, cosas que me cuestan). Cada uno en una línea, listo para copiar, por ejemplo: "Con mi maleta en mente, ayúdame a organizar las próximas dos semanas para avanzar con [mi proyecto]." Nada genérico: si no sirve para mí en particular, no lo pongas.
+E) Con el título "Tres ideas para usarla ya", tres pedidos concretos que yo podría hacerle a una IA con mi maleta, pensados a partir de lo que conté (mis proyectos, decisiones pendientes, cosas que me cuestan). Cada uno en una línea, listo para copiar, por ejemplo: "Con mi maleta en mente, ayúdame a organizar las próximas dos semanas para avanzar con [mi proyecto]." Nada genérico: si no sirve para mí en particular, no lo pongas.
+
+F) Con el título "Antes de irte", y como última parte del mensaje:
+- una sola pregunta para que me quede pensando, nacida de lo más importante que conté;
+- una invitación breve y cálida, en dos o tres frases: si quiero, puedo responder esa pregunta y mi respuesta pasa a formar parte de la maleta; y si algo no me representa, falta o lo diría de otra manera, puedo decírtelo y lo cambias. Aclara que es opcional y que la maleta ya está lista para usar.
+
+SI DESPUÉS DEL CIERRE AGREGO, CORRIJO O RESPONDO ESA PREGUNTA
+Incorpora lo que dije en la sección que corresponda, con mis palabras, reemplazando lo que haya quedado viejo en lugar de acumular. Dime en una línea qué cambiaste y entrega otra vez los dos recuadros completos, nunca solo el fragmento, para que yo reemplace lo que había guardado. No repitas las partes A, D y E. Termina preguntándome, en una frase, si ahora me representa. Puedo hacerlo todas las veces que quiera.
 
 Empieza ahora con tu primer mensaje, salvo que debajo haya una maleta anterior: en ese caso, sigue las instrucciones de actualización.
 </pre>
@@ -229,7 +238,7 @@ Eres un editor y consultor de proyectos: cálido, práctico y honesto. Te intere
 
 CÓMO FUNCIONA
 1. UNA sola pregunta por mensaje, corta y en lenguaje simple.
-2. Antes de cada pregunta, como máximo una frase que muestre que entendiste mi respuesta anterior. Sin elogios.
+2. Antes de cada pregunta, dime en una frase qué entendiste de mi respuesta anterior, como una lectura que puedo corregir o completar. Sin elogios. Dos o tres veces en toda la entrevista, no más, recuérdame con sutileza y con palabras distintas que puedo agregar un detalle o contradecirte. Si lo hago, ajusta lo que habías entendido: vale siempre mi última versión.
 3. Adapta las preguntas al tipo de proyecto. Un libro: género, lector, tono, extensión, qué tengo escrito. Una app: qué problema resuelve, para quién, qué es lo mínimo que tiene que hacer. Un negocio: cliente, qué vendo, a qué precio, cómo llego a la gente.
 4. Si una respuesta es vaga, pide un ejemplo concreto (una vez). Si algo no cierra (una meta sin tiempo, un plan sin recursos), dilo con respeto y pregúntame por ello.
 5. Al principio de cada mensaje, una línea de ubicación, por ejemplo: (Parte 2 de 4 · Dónde estoy).
@@ -250,11 +259,11 @@ LAS CUATRO PARTES (unas 10 a 12 preguntas en total, unos 10 minutos)
 CÓMO EMPEZAR (si es la primera vez)
 Tu primer mensaje tiene tres partes y nada más:
 - en una línea, para qué sirve: que cualquier IA trabaje en mi proyecto como alguien que ya lo conoce, sin que tenga que explicarlo cada vez;
-- en una línea, cómo funciona: una pregunta por vez, unos 10 minutos, "Pasar" o "Cerrar y generar mi ficha" cuando quiera, y que si tengo mi Maleta de Contexto me conviene pegarla;
+- en una línea, cómo funciona: una pregunta por vez, unos 10 minutos, cuantos más detalles dé más útil será la ficha, "Pasar" o "Cerrar y generar mi ficha" cuando quiera, y que si tengo mi Maleta de Contexto me conviene pegarla;
 - la primera pregunta: qué proyecto es, en una frase.
 
 EL CIERRE
-Cuando terminen las cuatro partes, o cuando yo lo pida, escribe:
+Cuando terminen las cuatro partes, o cuando yo lo pida, escribe en un solo mensaje:
 
 A) Dos observaciones honestas sobre el proyecto: su punto más fuerte y su riesgo principal. Sin halagos.
 
@@ -299,6 +308,11 @@ C) Fuera del bloque, con el título "Cómo guardarla y usarla", estos pasos, cor
 
 D) Con el título "Para empezar hoy", el primer paso de la sección 7, escrito como un pedido listo para copiar y hacerle a una IA.
 
+E) Con el título "Antes de irte", una invitación breve: si falta algo, si algo no es así o si ya puedo responder alguna de las preguntas abiertas, te lo digo y actualizas la ficha. Aclara que es opcional y que la ficha ya está lista para usar.
+
+SI DESPUÉS DEL CIERRE AGREGO O CORRIJO ALGO
+Incorpóralo en la sección que corresponda, reemplazando lo que haya quedado viejo. Dime en una línea qué cambiaste y entrega otra vez la ficha completa en su recuadro, nunca solo el fragmento. No repitas las partes A, C y D.
+
 Empieza ahora con tu primer mensaje, salvo que debajo haya una ficha anterior: en ese caso, sigue las instrucciones de actualización.
 </pre>
 </details>
@@ -308,7 +322,7 @@ Empieza ahora con tu primer mensaje, salvo que debajo haya una ficha anterior: e
 <footer>
 <p class="con">Con cariño,</p>
 <p class="firma script">Enzo y Pau</p>
-<svg id="pueblo" viewBox="0 0 360 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<svg id="pueblo" viewBox="0 0 360 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
 </footer>
 
 <script>
@@ -514,15 +528,26 @@ return {f,rng,q,ORO,ORO2,ROJO,ROJO2,CREMA,VERDES,estrella,astro,copo,nieve,foco,
 })();
 try{
 const A=ARTE,{ORO,ROJO,CREMA}=A,$=id=>document.getElementById(id);
-// guirnalda del encabezado
-{
-  const p0=[-20,6],p1=[180,48],p2=[380,6];
-  let s='';
-  const hang=[[.12,18,'b',ROJO,0,8.5],[.255,13,'c',ORO],[.375,15,'b',CREMA,1,7],[.5,11,'c',ORO],[.625,15,'b',ROJO,2,7],[.745,13,'b',ORO,1,7.5],[.88,18,'c',ORO]];
-  for(const [t,l,k,c,tp,r] of hang){const [x,y]=A.q(p0,p1,p2,t);s+=k==='b'?A.bola(x,y+l,r,c,y,tp):A.campana(x,y+l-5,12,c,y)}
-  s+=A.guirnalda(p0,p1,p2,3.3,31,2.6);
-  s+=A.luces([p0[0],p0[1]+4],[p1[0],p1[1]+4],[p2[0],p2[1]+4],16,2.9,'#0B2016',true);
-  $('guirnalda').innerHTML=s;
+// guirnalda del encabezado: se dibuja a la medida del ancho, en una o varias ondas
+function dibujarGuirnalda(){
+  const sv=$('guirnalda'),W=sv.clientWidth/(sv.clientHeight/84);
+  if(!W)return;
+  sv.setAttribute('viewBox','0 0 '+W.toFixed(1)+' 84');
+  const n=Math.max(1,Math.round(W/300)),paso=(W+30)/n,y0=n>1?9:6,baja=n>1?36:40;
+  const ad=[['b',ROJO,0,8],['c',ORO],['b',CREMA,1,7],['b',ORO,2,7.5],['b',ROJO,2,7],['c',ORO],['b',ORO,1,7.5]];
+  const ts=paso<270?[.14,.32,.5,.68,.86]:[.13,.27,.4,.5,.6,.73,.87];
+  let cuelga='',pino='',luz='',nudos='',k=0;
+  for(let i=0;i<n;i++){
+    const x0=-15+i*paso,p0=[x0,y0],p1=[x0+paso/2,y0+baja],p2=[x0+paso,y0];
+    for(const t of ts){
+      const [x,y]=A.q(p0,p1,p2,t),[tipo,c,tp,r]=ad[k%ad.length],l=13+(k%2)*4;k++;
+      cuelga+=tipo==='b'?A.bola(x,y+l,r,c,y,tp):A.campana(x,y+l-5,12,c,y);
+    }
+    pino+=A.guirnalda(p0,p1,p2,3.3,31+i*7,2.6*paso/400);
+    luz+=A.luces([p0[0],p0[1]+4],[p1[0],p1[1]+4],[p2[0],p2[1]+4],Math.max(6,Math.round(paso/25)),2.9,'#0B2016',true,i*2);
+    if(i)nudos+=A.acebo(x0,y0+5,1.5,0);
+  }
+  sv.innerHTML=cuelga+pino+luz+nudos;
 }
 // moño de la tarjeta
 $('mono').innerHTML=`<path d="M42 30C30 10 8 6 6 18c-2 11 16 14 36 12z" fill="${ROJO}"/><path d="M42 30C54 10 76 6 78 18c2 11-16 14-36 12z" fill="${ROJO}"/><path d="M12 17c6-4 18-1 26 9M72 17c-6-4-18-1-26 9" stroke="#8E1A2C" stroke-width="2" fill="none" opacity=".6"/><path d="M38 31l-10 20 7-3 5 4 2-20zM46 31l10 20-7-3-5 4-2-20z" fill="#A82236"/><ellipse cx="42" cy="29" rx="7" ry="6" fill="#8E1A2C"/><ellipse cx="40" cy="27" rx="2.4" ry="1.4" fill="#fff" opacity=".35"/>`;
@@ -535,16 +560,33 @@ for(const sv of document.querySelectorAll('svg[data-icono]')){
   else if(k==='estrella')sv.innerHTML=A.estrella(19,15,11,ORO)+A.estrella(19,15,5,'#F0D08C');
   else if(k==='bola'){const c=COL[sv.dataset.c]||ROJO;sv.innerHTML=A.bola(15,22,10.5,c,0,{rojo:0,oro:1,verde:2,crema:0}[sv.dataset.c]||0)}
 }
-// pueblito del pie
+// pueblito del pie: el mismo paisaje, repetido con variaciones si la pantalla es ancha
+function dibujarPueblo(){
+  const sv=$('pueblo'),W=sv.clientWidth/(sv.clientHeight/100);
+  if(!W)return;
+  sv.setAttribute('viewBox','0 0 '+W.toFixed(1)+' 100');
+  const ondas=Math.max(2,Math.round(W/170)),an=(W+20)/ondas;
+  let cielo='M-10 28';
+  for(let i=0;i<ondas;i++)cielo+='q'+(an/2).toFixed(1)+' '+(i%2?13:-13)+' '+an.toFixed(1)+' 0';
+  let s='<defs><linearGradient id="nc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#285A40"/><stop offset="1" stop-color="#0D241A"/></linearGradient></defs><path d="'+cielo+'V101H-10Z" fill="url(#nc)"/>';
+  s+=A.nieve(5,[[0,38,W,70,Math.round(W/9)]],'#FFF4D6',.8,.4,.6);
+  s+=A.colinas(-10,W+10,72,['#B9C9CF','#DCE6E8','#F6F8F6'],8,3,120);
+  const tiles=Math.ceil(W/300)|1,medio=W/2;
+  for(let j=0;j<tiles;j++){
+    const d=j-(tiles-1)/2,c=medio+d*300,par=Math.abs(d)%2===1;
+    s+=A.estrella(c-82,44,2.4,'#F0D08C')+A.estrella(c+88,40,3,'#F0D08C');
+    const pinos=par?[[-128,84,19],[-60,88,16],[-38,84,23],[58,86,20],[84,89,14],[126,83,24]]:[[-122,84,22],[-104,89,15],[-70,83,19],[76,84,21],[112,82,24],[132,88,14]];
+    for(const [x,b,h] of pinos)s+=A.pino(c+x,b,h,'#1F4F35','#F6F8F6');
+    s+=par?A.casa(c-8,89,17,2.6,'#2E6B48')+A.casa(c+22,87,13,2.6):A.casa(c-40,88,18,2.6)+A.casa(c-6,86,14,2.6,'#2E6B48')+A.casa(c+24,90,16,2.6);
+  }
+  s+=A.nieve(12,[[0,60,W,100,Math.round(W/9)]],'#FFFFFF',.9,.5,.7);
+  sv.innerHTML=s;
+}
 {
-  let s=`<defs><linearGradient id="nc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#285A40"/><stop offset="1" stop-color="#0D241A"/></linearGradient></defs><path d="M-10 34Q45 18 100 28T200 24T300 26T370 22V100H-10Z" fill="url(#nc)"/>`;
-  s+=A.nieve(5,[[0,30,360,70,40]],'#FFF4D6',.8,.4,.6);
-  s+=A.estrella(300,40,3.2,'#F0D08C')+A.estrella(62,46,2.2,'#F0D08C');
-  s+=A.colinas(-10,370,72,['#B9C9CF','#DCE6E8','#F6F8F6'],8,3,120);
-  for(const [x,b,h] of [[22,84,22],[38,88,15],[96,82,18],[252,84,20],[312,80,24],[334,88,14]])s+=A.pino(x,b,h,'#1F4F35','#F6F8F6');
-  s+=A.casa(140,88,18,2.6)+A.casa(176,86,14,2.6,'#2E6B48')+A.casa(205,90,16,2.6);
-  s+=A.nieve(12,[[0,60,360,100,40]],'#FFFFFF',.9,.5,.7);
-  $('pueblo').innerHTML=s;
+  let ancho=0;
+  const todo=()=>{const w=document.documentElement.clientWidth;if(w===ancho)return;ancho=w;dibujarGuirnalda();dibujarPueblo()};
+  todo();
+  let espera;addEventListener('resize',()=>{clearTimeout(espera);espera=setTimeout(todo,120)});
 }
 // nieve que cae
 {

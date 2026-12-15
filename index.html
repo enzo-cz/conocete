@@ -238,6 +238,7 @@ footer svg{width:100%;height:clamp(250px,24vw,340px)}
 .musica[aria-pressed=true]{background:var(--oro)}
 .musica[aria-pressed=true] svg{animation:baila .84s ease-in-out infinite}
 @keyframes baila{0%,100%{transform:rotate(-11deg)}50%{transform:translateY(-3px) rotate(11deg)}}
+.musica.espera svg{animation:baila 1.6s ease-in-out infinite}
 .leyendo .musica{padding:0;justify-content:center}.leyendo .musica span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){.luz{display:none}.nevada,.fugaz,.humo{display:none}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -284,17 +285,17 @@ footer svg{width:100%;height:clamp(250px,24vw,340px)}
 </div>
 </div>
 <div class="charla" id="charla">
-<p class="burbuja">Me ofrecieron otro trabajo y pagan más. ¿Lo acepto?</p>
+<p class="burbuja">Mi hermana quiere vender la casa de la abuela y yo no. ¿Qué le digo?</p>
 <div class="resp sin">
 <h3>La IA, sin maleta</h3>
-<p>¡Felicitaciones por la oferta! Es una decisión importante. Te conviene evaluar:</p>
-<ul><li>el salario y los beneficios;</li><li>las posibilidades de crecimiento;</li><li>el equilibrio entre trabajo y vida personal;</li><li>la cultura de la empresa.</li></ul>
-<p>Hacé una lista de pros y contras y elegí lo que mejor se adapte a tus metas.</p>
+<p>Entiendo que es una situación delicada. Algunos consejos:</p>
+<ul><li>escuchá su punto de vista;</li><li>expresá lo que sentís con calma;</li><li>busquen una solución que les sirva a las dos;</li><li>consulten a un profesional.</li></ul>
+<p>Recordá que la comunicación es la clave.</p>
 </div>
 <div class="resp con" id="con">
 <h3>La IA, con la maleta de Julia</h3>
 <div id="partes"></div>
-<p class="final">Salí a caminar con una sola pregunta: ¿en cuál de los dos trabajos terminás el libro?</p>
+<p class="final">Escribile hoy: «Antes de decidir, ¿pasamos un fin de semana en la casa? Quiero cocinar con vos las recetas de la abuela y anotarlas todas».</p>
 </div>
 </div>
 </div>
@@ -779,12 +780,12 @@ lente(){
 };
 // nombre, pregunta, lo que queda en la maleta y lo que cambia en la respuesta
 const JULIA=[
- ['bola','Su historia','De dónde viene','Crecí en una casa con huerta. Mi abuela me enseñó a terminar lo que empiezo.','Si te vas, poné fecha para cerrar lo que tenés abierto. No sos de dejar cosas a medias.'],
- ['brujula','Sus valores','Qué defiende','No tolero que me prometan algo y no lo cumplan.','Antes de firmar, pedí el horario por escrito. Una promesa en el aire no te alcanza.'],
- ['libros','Cómo piensa','Cómo decide','Decido mejor caminando. Con muchas opciones me trabo: dame dos.','Dos caminos, no diez: aceptar con una condición o quedarte seis meses más.'],
- ['lente','Hacia dónde va','Qué quiere construir','Quiero escribir el libro de recetas de mi abuela.','La pregunta no es solo cuánto pagan. ¿Te deja tiempo para el libro de tu abuela?']
+ ['bola','Su historia','De dónde viene','Crecí en la casa de mi abuela, entre la huerta y la cocina.','No empieces por la plata. Empezá por «yo crecí acá»: eso es lo que está en juego para vos.'],
+ ['brujula','Sus valores','Qué defiende','Prefiero un no a tiempo antes que una promesa que no se cumple.','Hacé la cuenta antes de hablar. Si no podés mantenerla, no le pidas «esperemos un poco»: sería prometer en falso.'],
+ ['libros','Cómo piensa','Cómo decide','Con muchas opciones me trabo: dame dos. Y decime lo que no quiero oír.','Tenés dos caminos: comprarle su parte o despedirte bien de la casa. Dejarla «por ahora» es no decidir.'],
+ ['lente','Hacia dónde va','Qué quiere construir','Quiero escribir el libro de recetas de mi abuela.','Quizá lo que no querés perder no es la casa, sino la cocina de tu abuela. Y eso se salva en tu libro, se venda o no.']
 ];
-const RESPUESTA=[2,3,1,0];
+const RESPUESTA=[3,2,1,0];
 
 // piezas de cuero y metal
 const DEFS=`<linearGradient id="cuero" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#D23A4C"/><stop offset="1" stop-color="#8F1A2B"/></linearGradient><linearGradient id="noche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D2B3A"/><stop offset=".7" stop-color="#2D6A68"/><stop offset="1" stop-color="#7FA99A"/></linearGradient>`;
@@ -991,7 +992,7 @@ const TEMAS=[
 const ACORDE={C:[48,55,60,64],G:[43,55,59,62],F:[41,53,57,60],D:[50,57,62,66]};
 const TONO={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const midi=n=>TONO[n[0]]+(n[1]==='#'?1:0)+12*(+n.slice(-1)+1);
-let ctx,sala,musica,efectos,on=false,reloj,tema=0,cola=[],hasta=0;
+let ctx,sala,musica,efectos,on=false,espera=false,reloj,tema=0,cola=[],hasta=0;
 
 function armar(){
   ctx=new AC();
@@ -1037,7 +1038,7 @@ function seguir(){
   while(cola.length&&cola[0][0]<ya+1.4){const[t,m,v,d]=cola.shift();if(t>ya-.05)nota(m,Math.max(t,ya),v,d,musica)}
 }
 function prender(si){
-  on=si;b.setAttribute('aria-pressed',si);b.querySelector('span').textContent=si?'Silenciar':'Música';
+  on=si;espera=false;b.classList.remove('espera');b.setAttribute('aria-pressed',si);b.querySelector('span').textContent=si?'Silenciar':'Música';
   if(si){
     if(!ctx)armar();
     ctx.resume();clearInterval(reloj);reloj=setInterval(seguir,250);seguir();
@@ -1047,7 +1048,25 @@ function prender(si){
     setTimeout(()=>{if(!on)ctx.suspend()},600);
   }
 }
-b.addEventListener('click',()=>prender(!on));
+// Viene encendida. Si el navegador exige un toque antes de sonar, arranca con el primero, sea donde sea.
+// Quien la silencia la encuentra en silencio la próxima vez.
+const recuerda=v=>{try{if(v===undefined)return localStorage.getItem('musica');localStorage.setItem('musica',v)}catch(e){}};
+const GESTOS=['pointerdown','pointerup','touchend','keydown','click'];
+const suelta=()=>GESTOS.forEach(g=>removeEventListener(g,primero,true));
+function primero(e){
+  if(!espera){suelta();return}
+  if(e.target.closest&&e.target.closest('#musica'))return; // ese toque lo atiende el botón
+  ctx.resume().then(()=>{if(espera&&ctx.state==='running'){suelta();prender(true)}});
+}
+b.addEventListener('click',()=>{suelta();const si=!on;recuerda(si?'si':'no');prender(si)});
+if(recuerda()!=='no'){
+  try{
+    armar();espera=true;b.classList.add('espera');
+    GESTOS.forEach(g=>addEventListener(g,primero,true));
+    const ya=()=>{if(espera&&ctx.state==='running'&&!document.hidden){suelta();prender(true)}};
+    ctx.addEventListener('statechange',ya);ctx.resume().catch(()=>{});ya();
+  }catch(e){}
+}
 document.addEventListener('visibilitychange',()=>{
   if(!on)return;
   if(document.hidden){clearInterval(reloj);ctx.suspend()}else{ctx.resume();clearInterval(reloj);reloj=setInterval(seguir,250)}

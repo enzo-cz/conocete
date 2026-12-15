@@ -139,6 +139,18 @@ button{appearance:none;border:0;margin:0;font:inherit;color:inherit;background:n
 @keyframes tinta{from{opacity:0;transform:translateY(6px)}}
 
 /* los cuatro separadores */
+.solo{display:flex;gap:.55rem;align-items:flex-start;max-width:24rem;margin:.1rem 0 .3rem;text-align:left;font-size:1rem;line-height:1.35;color:#FFF6DF}
+.cand{width:1.25rem;height:1.25rem;flex:none;margin-top:.05rem;color:var(--oro)}
+.solo a{text-decoration-color:var(--oro);text-underline-offset:3px;white-space:nowrap;padding:.4rem 0}
+/* lo que cuentes es solo tuyo */
+.privado{padding:var(--e5) 0 0}
+.secreto{display:grid;gap:var(--e3);justify-items:center;background:var(--papel);padding:clamp(1.6rem,4vw,3rem);outline:1.5px solid #D8BC83;outline-offset:-10px;box-shadow:0 10px 26px rgba(60,40,10,.12)}
+.candado{width:clamp(110px,26vw,190px);height:auto}
+.secreto ul{list-style:none;margin:var(--e2) 0 0;padding:0;display:grid;gap:1.1rem}
+.secreto h3{color:var(--guarda)}
+.ve .arco{animation:cierra .7s cubic-bezier(.4,0,.3,1.3) .25s backwards}
+@keyframes cierra{from{transform:translateY(-26px)}}
+@media(min-width:760px){.secreto{grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}}
 .despues{padding:var(--e5) 0;overflow-x:clip}
 .colgador{position:relative;margin-top:var(--e4)}
 .sep{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 1.1rem;padding:1.3rem 0;border-bottom:2px dashed #CBB176}
@@ -255,8 +267,9 @@ footer svg{width:100%;height:clamp(250px,24vw,340px)}
 <h1>Un regalo para conocerte un poco más</h1>
 <p class="sub">Una IA te entrevista y te arma la maleta: un documento con quién sos, para que cualquier IA te entienda desde el primer mensaje.</p>
 <div class="accion">
-<div class="eti"><div class="pieza"><button class="copiar" type="button" data-src="p1" data-det="d1" data-est="e1"><i class="luz" aria-hidden="true"></i><span>Copiar la entrevista</span></button></div></div>
-<p class="estado" id="e1" aria-live="polite">Después, pegala en tu IA favorita:</p>
+<div class="eti"><div class="pieza"><button class="copiar" type="button" data-ok="¡Copiadas!" data-src="p1" data-det="d1" data-est="e1"><i class="luz" aria-hidden="true"></i><span>Copiar las preguntas</span></button></div></div>
+<p class="solo"><svg class="cand" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="currentColor"/><path d="M12 14.4v3.4" stroke="#123626" stroke-width="2.4" stroke-linecap="round"/></svg><span>Tus respuestas son solo tuyas: Enzo y Pau no las reciben ni las ven. <a href="#privado">Cómo funciona</a></span></p>
+<p class="estado" id="e1" aria-live="polite">Después, pegalas en tu IA favorita:</p>
 <nav class="ias" aria-label="Abrir una IA">
 <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
 <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>
@@ -301,6 +314,18 @@ footer svg{width:100%;height:clamp(250px,24vw,340px)}
 </div>
 </section>
 
+<section class="privado" id="privado">
+<div class="in"><div class="secreto">
+<svg class="candado" viewBox="0 0 200 230" aria-hidden="true"><ellipse cx="100" cy="220" rx="78" ry="7" fill="#1D1B18" opacity=".14"/><g class="arco"><path d="M54 112V72a46 46 0 0 1 92 0V112" fill="none" stroke="#A9813F" stroke-width="20"/><path d="M50 112V72a50 50 0 0 1 100 0" fill="none" stroke="#F6DDA2" stroke-width="4" opacity=".8"/></g><rect x="24" y="98" width="152" height="118" rx="20" fill="#BF2A3C"/><path d="M24 178Q100 206 176 168V196a20 20 0 0 1-20 20H44a20 20 0 0 1-20-20Z" fill="#7C1423" opacity=".5"/><rect x="34" y="108" width="132" height="98" rx="13" fill="none" stroke="#F6DDA2" stroke-width="2.5" stroke-dasharray="8 7"/><circle cx="100" cy="156" r="29" fill="#DDB56A"/><path d="M100 174C82 161 86 144 100 152C114 144 118 161 100 174Z" fill="#7C1423"/></svg>
+<div><h2>Lo que cuentes es solo tuyo</h2>
+<ul>
+<li><h3>Esta página no recibe nada</h3><p>El botón solo copia las preguntas en tu teléfono o computadora. Acá no hay dónde escribir respuestas ni forma de enviarlas.</p></li>
+<li><h3>Enzo y Pau no ven nada</h3><p>La charla pasa en tu propia cuenta de ChatGPT, Gemini o Claude. Ni siquiera nos enteramos de si la hiciste.</p></li>
+<li><h3>Vos decidís cuánto contar</h3><p>Escribí «Pasar» para saltar una pregunta. El chat queda guardado en tu cuenta de la IA, como cualquier otro, y podés borrarlo. No pongas contraseñas ni datos del banco.</p></li>
+</ul></div>
+</div></div>
+</section>
+
 <section class="despues">
 <div class="in">
 <h2>Cuando termina la entrevista</h2>
@@ -308,7 +333,7 @@ footer svg{width:100%;height:clamp(250px,24vw,340px)}
 <li class="sep"><svg viewBox="0 0 100 100" aria-hidden="true" data-i="nota"></svg><div><h3>Guardala</h3><p>La IA te da dos recuadros. Copiá <strong>la maleta completa</strong> en una nota del teléfono antes de cerrar el chat.</p></div></li>
 <li class="sep"><svg viewBox="0 0 100 100" aria-hidden="true" data-i="lapiz"></svg><div><h3>Hacela tuya</h3><p>¿Falta algo? Decíselo. Si respondés su última pregunta, también entra en la maleta.</p></div></li>
 <li class="sep"><svg viewBox="0 0 100 100" aria-hidden="true" data-i="valija"></svg><div><h3>Usala</h3><p>Pegala al empezar un chat. O dejá fija <strong>la versión corta</strong> en «Personalización», en los ajustes de tu IA.</p></div></li>
-<li class="sep"><svg viewBox="0 0 100 100" aria-hidden="true" data-i="estrella"></svg><div><h3>Renovala</h3><p>En un año, copiá la entrevista y pegá tu maleta debajo. Solo te pregunta qué cambió.</p></div></li>
+<li class="sep"><svg viewBox="0 0 100 100" aria-hidden="true" data-i="estrella"></svg><div><h3>Renovala</h3><p>En un año, copiá las preguntas y pegá tu maleta debajo. Solo te pregunta qué cambió.</p></div></li>
 </ol>
 </div>
 </section>
@@ -556,7 +581,7 @@ for(const btn of document.querySelectorAll('button.copiar')){
   const pre=$(btn.dataset.src),det=$(btn.dataset.det),est=$(btn.dataset.est),rot=btn.querySelector('span'),pieza=btn.parentNode,txt=rot.textContent,guia=est.textContent;
   let t;
   const listo=()=>{
-    rot.textContent='¡Copiada!';btn.classList.add('ok');festejar(pieza);if(window.sonar)sonar('copiar');
+    rot.textContent=btn.dataset.ok||'¡Copiada!';btn.classList.add('ok');festejar(pieza);if(window.sonar)sonar('copiar');
     est.textContent=guia.replace('Después, pegala','Ahora pegala');
     clearTimeout(t);t=setTimeout(()=>{rot.textContent=txt;btn.classList.remove('ok')},2600);
   };
@@ -839,7 +864,7 @@ function paisaje(){
   }
   const copo=(x,y,z)=>{s+=A.copo(x,y,z,'#DDB56A',.34)};
   if(ancho){copo(W*.055,H*.4,34);copo(W*.465,H*.3,30);copo(W*.95,H*.33,40);copo(W*.4,H*.6,18);copo(W*.09,H*.68,20)}
-  else{copo(W*.09,H*.2,11);copo(W*.92,H*.29,13);copo(W*.08,H*.5,12)}
+  else{copo(W*.09,H*.2,11);copo(W*.92,H*.29,13);copo(W*.1,H*.64,12)}
   const capas=ancho?[[.2,'#1D5039','#2B6449',150,62],[.11,'#164230','#245A41',190,92]]:[[.2,'#1D5039','#2B6449',96,48],[.12,'#164230','#245A41',120,66]];
   capas.forEach(([a,c,n,h,p],k)=>{
     const y=H-H*a*(ancho?.9:.75);
@@ -970,7 +995,7 @@ for(const x of document.querySelectorAll('.tapa,.guardas,footer'))pausa.observe(
 new IntersectionObserver(([e])=>document.body.classList.toggle('leyendo',!e.isIntersecting),{rootMargin:'0px 0px -70% 0px'}).observe(document.querySelector('.tapa'));
 // cada sección se anima una vez, al llegar
 const mira=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){e.target.classList.add('ve');mira.unobserve(e.target)}},{threshold:.3});
-for(const x of [$('colgador'),$('cartera'),document.querySelector('footer')])mira.observe(x);
+for(const x of [$('privado'),$('colgador'),$('cartera'),document.querySelector('footer')])mira.observe(x);
 let ancho=innerWidth,espera;
 addEventListener('resize',()=>{if(innerWidth===ancho)return;ancho=innerWidth;clearTimeout(espera);espera=setTimeout(aMedida,120)});
 }

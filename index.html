@@ -49,13 +49,33 @@ h1{font:400 clamp(1.45rem,6vw,2.1rem)/1.15 var(--titulo);margin-top:.35rem;text-
 
 /* etiqueta de equipaje: todo lo que se toca */
 .accion{display:grid;gap:.6rem;justify-items:center;margin-top:var(--e3)}
-.eti{position:relative;width:min(100%,24rem);margin-bottom:.5rem;filter:drop-shadow(0 5px 0 var(--canto)) drop-shadow(0 10px 12px rgba(0,0,0,.28));transition:transform .12s ease,filter .12s ease;--canto:var(--rojo2)}
-.eti:active{transform:translateY(4px);filter:drop-shadow(0 1px 0 var(--canto)) drop-shadow(0 3px 5px rgba(0,0,0,.28))}
+.eti{position:relative;width:min(100%,24rem);margin-bottom:.5rem;--canto:var(--rojo2)}
+.pieza{filter:drop-shadow(0 5px 0 var(--canto)) drop-shadow(0 10px 12px rgba(0,0,0,.28));transform-origin:27px 50%;transition:transform .28s cubic-bezier(.3,1.7,.5,1),filter .2s ease}
+.luz{position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,240,200,.5) 50%,transparent 58%);transform:translateX(-100%);pointer-events:none;animation:luz 7s ease-in-out 3s infinite}
+@keyframes luz{0%,82%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.copiar span{display:inline-block;transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
+@media(hover:hover) and (pointer:fine){
+.eti:hover .pieza{transform:translateY(-4px) rotate(-1.1deg);filter:drop-shadow(0 9px 0 var(--canto)) drop-shadow(0 18px 18px rgba(0,0,0,.34))}
+.eti:hover .copiar:not(.ok){background:#D03449}
+.eti:hover .copiar::before{border-color:#FFE9B5}
+.eti:hover .copiar::after{transform:scale(1.14);border-color:var(--oro2)}
+.eti:hover .copiar span{transform:scale(1.045)}
+.eti:hover .luz{animation:luzya .75s ease-out}
+.cosa:hover svg{transform:translateY(-4px) rotate(-3deg) scale(1.06)}
+.cosa:hover button[aria-pressed=false]{background:#FBEBC6}
+.ias a{transition:color .15s ease,transform .15s ease}.ias a:hover{transform:translateY(-2px)}
+}
+@keyframes luzya{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.eti .pieza:active,.eti:hover .pieza:active{transform:translateY(5px) scale(.985);filter:drop-shadow(0 0 0 var(--canto)) drop-shadow(0 2px 4px rgba(0,0,0,.3));transition-duration:.07s}
+.copiar:active span{transform:scale(.97)!important;transition-duration:.07s}
+.pieza.salto{animation:salto .55s cubic-bezier(.3,.7,.3,1)}
+@keyframes salto{0%{transform:translateY(5px) scale(.985)}35%{transform:translateY(-9px) rotate(1.6deg) scale(1.03)}65%{transform:translateY(1px) rotate(-.8deg)}100%{transform:none}}
+.chispa{position:absolute;width:16px;height:16px;margin:-8px;pointer-events:none;z-index:3}
 .eti:has(:focus-visible){outline:2px solid #fff;outline-offset:6px}
 button{appearance:none;border:0;margin:0;font:inherit;color:inherit;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .copiar{position:relative;width:100%;min-height:68px;padding:1rem 1.6rem 1rem 3.8rem;background:var(--rojo);color:#FFF9EC;font:400 1.32rem/1.15 var(--titulo);text-align:center;clip-path:polygon(24px 0,100% 0,100% 100%,24px 100%,0 calc(100% - 24px),0 24px);transition:background-color .2s ease;outline:0}
 .copiar::before{content:"";position:absolute;inset:7px 8px 7px 50px;border:1.5px dashed rgba(246,221,162,.7);border-radius:2px;pointer-events:none}
-.copiar::after{content:"";position:absolute;left:16px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#0D291D;border:4px solid var(--oro)}
+.copiar::after{transition:transform .28s cubic-bezier(.3,1.7,.5,1),border-color .2s ease;content:"";position:absolute;left:16px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#0D291D;border:4px solid var(--oro)}
 .copiar.ok{background:#2C7350}
 .eti:has(.ok){--canto:#154430}
 .estado{min-height:1.5em}
@@ -74,7 +94,7 @@ button{appearance:none;border:0;margin:0;font:inherit;color:inherit;background:n
 @keyframes llama{50%{transform:translateY(-7px)}}
 .cosa button{position:relative;width:100%;height:100%;padding:1.5rem .3rem .5rem;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;gap:.35rem;background:#F3DFB2;color:#3A1B12;text-align:center;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%,0 14px);outline:0;transition:background-color .2s ease}
 .cosa button::before{content:"";position:absolute;top:6px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--guarda);box-shadow:0 0 0 2.5px #B98B3C}
-.cosa svg{height:58px;width:auto;max-width:100%;transition:opacity .2s ease}
+.cosa svg{height:58px;width:auto;max-width:100%;transition:opacity .2s ease,transform .28s cubic-bezier(.3,1.7,.5,1)}
 .cosa b{font:400 1rem/1.1 var(--titulo)}
 .cosa i{font-style:normal;font-size:.9rem;line-height:1;background:var(--rojo);color:#FFF9EC;border-radius:99px;min-width:1.75rem;height:1.75rem;display:grid;place-items:center;padding:0 .4rem}
 .cosa i span{display:none}
@@ -209,7 +229,17 @@ footer svg{width:100%;height:clamp(250px,24vw,340px)}
 @keyframes caer{from{transform:translateY(-20px)}to{transform:translateY(290px)}}
 .tw{animation:titilar 2.4s ease-in-out infinite}
 @keyframes titilar{50%{opacity:.35}}
-@media(prefers-reduced-motion:reduce){.nevada,.fugaz,.humo{display:none}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* música */
+.musica{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:.5rem;height:52px;min-width:52px;padding:0 1.1rem 0 .95rem;border-radius:99px;background:#FFF6DF;color:#3A1B12;border:2px solid var(--oro);box-shadow:0 4px 0 #A9813F,0 10px 18px rgba(0,0,0,.3);font:400 1.05rem var(--titulo);transition:transform .2s cubic-bezier(.3,1.7,.5,1),box-shadow .2s ease,background-color .2s ease}
+.musica svg{width:22px;height:22px;flex:none;overflow:visible}
+.musica:active{transform:translateY(4px);box-shadow:0 0 0 #A9813F,0 3px 6px rgba(0,0,0,.3);transition-duration:.07s}
+@media(hover:hover) and (pointer:fine){.musica:hover:not(:active){transform:translateY(-3px);box-shadow:0 7px 0 #A9813F,0 14px 20px rgba(0,0,0,.32)}}
+.musica:focus-visible{outline:3px solid var(--rojo);outline-offset:3px;border-radius:99px}
+.musica[aria-pressed=true]{background:var(--oro)}
+.musica[aria-pressed=true] svg{animation:baila .84s ease-in-out infinite}
+@keyframes baila{0%,100%{transform:rotate(-11deg)}50%{transform:translateY(-3px) rotate(11deg)}}
+.leyendo .musica{padding:0;justify-content:center}.leyendo .musica span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){.luz{display:none}.nevada,.fugaz,.humo{display:none}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -224,7 +254,7 @@ footer svg{width:100%;height:clamp(250px,24vw,340px)}
 <h1>Un regalo para conocerte un poco más</h1>
 <p class="sub">Una IA te entrevista y te arma la maleta: un documento con quién sos, para que cualquier IA te entienda desde el primer mensaje.</p>
 <div class="accion">
-<div class="eti"><button class="copiar" type="button" data-src="p1" data-det="d1" data-est="e1">Copiar la entrevista</button></div>
+<div class="eti"><div class="pieza"><button class="copiar" type="button" data-src="p1" data-det="d1" data-est="e1"><i class="luz" aria-hidden="true"></i><span>Copiar la entrevista</span></button></div></div>
 <p class="estado" id="e1" aria-live="polite">Después, pegala en tu IA favorita:</p>
 <nav class="ias" aria-label="Abrir una IA">
 <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
@@ -237,6 +267,7 @@ footer svg{width:100%;height:clamp(250px,24vw,340px)}
 </div>
 </header>
 
+<button class="musica" id="musica" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2.5V15.5" fill="none" stroke="#BF2A3C" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="6" cy="18.5" rx="3.6" ry="2.9" fill="#BF2A3C"/><ellipse cx="17" cy="16" rx="3.6" ry="2.9" fill="#BF2A3C"/></svg><span>Música</span></button>
 <main>
 <section class="guardas" id="guardas">
 <div class="in">
@@ -288,7 +319,7 @@ footer svg{width:100%;height:clamp(250px,24vw,340px)}
 <h2>¿Tenés un proyecto?</h2>
 <p class="sub">Un libro, una app, un negocio. Otra entrevista, de 10 minutos, arma su ficha: qué es, dónde estás y cuál es el próximo paso.</p>
 <div class="accion">
-<div class="eti"><button class="copiar" type="button" data-src="p2" data-det="d2" data-est="e2">Copiar la ficha</button></div>
+<div class="eti"><div class="pieza"><button class="copiar" type="button" data-src="p2" data-det="d2" data-est="e2"><i class="luz" aria-hidden="true"></i><span>Copiar la ficha</span></button></div></div>
 <p class="estado" id="e2" aria-live="polite">Pegala en tu IA y, debajo, pegá tu maleta.</p>
 </div>
 <div class="claves">
@@ -506,13 +537,27 @@ function viejo(s){
   document.body.removeChild(ta);
   return ok;
 }
+function festejar(p){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!p.animate)return;
+  p.classList.remove('salto');void p.offsetWidth;p.classList.add('salto');
+  setTimeout(()=>p.classList.remove('salto'),600);
+  for(let i=0;i<18;i++){
+    const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),izq=Math.random()*100,arriba=i%3?0:1;
+    s.setAttribute('viewBox','0 0 20 20');s.setAttribute('class','chispa');s.setAttribute('aria-hidden','true');
+    s.innerHTML='<path fill="'+['#F6DDA2','#DDB56A','#FFFDF6'][i%3]+'" d="M10 0L12.4 7.2L20 7.6L14 12.2L16.2 20L10 15.4L3.8 20L6 12.2L0 7.6L7.6 7.2Z"/>';
+    s.style.left=izq+'%';s.style.top=arriba?'100%':'0';p.parentNode.append(s);
+    const dx=(izq-50)*1.5+(Math.random()-.5)*50,dy=(arriba?1:-1)*(35+Math.random()*60),z=.5+Math.random()*.8;
+    s.animate([{transform:'scale(0)',opacity:1},{transform:'translate('+dx*.8+'px,'+dy+'px) rotate(120deg) scale('+z+')',opacity:1,offset:.55},{transform:'translate('+dx+'px,'+(dy+34)+'px) rotate(220deg) scale(0)',opacity:0}],{duration:750+Math.random()*450,easing:'cubic-bezier(.15,.7,.4,1)'}).onfinish=()=>s.remove();
+    setTimeout(()=>s.remove(),1500);
+  }
+}
 for(const btn of document.querySelectorAll('button.copiar')){
-  const pre=$(btn.dataset.src),det=$(btn.dataset.det),est=$(btn.dataset.est),txt=btn.textContent,guia=est.textContent;
+  const pre=$(btn.dataset.src),det=$(btn.dataset.det),est=$(btn.dataset.est),rot=btn.querySelector('span'),pieza=btn.parentNode,txt=rot.textContent,guia=est.textContent;
   let t;
   const listo=()=>{
-    btn.textContent='¡Copiada!';btn.classList.add('ok');
+    rot.textContent='¡Copiada!';btn.classList.add('ok');festejar(pieza);if(window.sonar)sonar('copiar');
     est.textContent=guia.replace('Después, pegala','Ahora pegala');
-    clearTimeout(t);t=setTimeout(()=>{btn.textContent=txt;btn.classList.remove('ok')},2600);
+    clearTimeout(t);t=setTimeout(()=>{rot.textContent=txt;btn.classList.remove('ok')},2600);
   };
   btn.addEventListener('click',async()=>{
     const s=pre.textContent.trim();
@@ -860,6 +905,7 @@ seguro(()=>{
     if(on===dentro.has(i))return;
     if(on){dentro.add(i);escribir(i)}else{dentro.delete(i);clearInterval(tempo[i]);ents[i].querySelector('dd').textContent=''}
     ents[i].classList.toggle('on',on);pintar();
+    if(window.sonar){sonar(on?'guardar':'sacar',dentro.size-1);if(on&&dentro.size===4)sonar('lista')}
     if(!on){$('mini'+i).classList.remove('on');return}
     const de=tags[i].querySelector('svg').getBoundingClientRect(),a=$('mini'+i).querySelector('.hueco').getBoundingClientRect(),cae=()=>{if(dentro.has(i))$('mini'+i).classList.add('on')};
     const c=tags[i].querySelector('svg').cloneNode(true);
@@ -919,12 +965,103 @@ new ResizeObserver(()=>seguro(paisaje)).observe(document.querySelector('.tapa'))
 // lo que no se ve, no se anima
 const pausa=new IntersectionObserver(l=>{for(const e of l)e.target.classList.toggle('fuera',!e.isIntersecting)});
 for(const x of document.querySelectorAll('.tapa,.guardas,footer'))pausa.observe(x);
+// la música muestra su nombre en la portada y después se achica
+new IntersectionObserver(([e])=>document.body.classList.toggle('leyendo',!e.isIntersecting),{rootMargin:'0px 0px -70% 0px'}).observe(document.querySelector('.tapa'));
 // cada sección se anima una vez, al llegar
 const mira=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){e.target.classList.add('ve');mira.unobserve(e.target)}},{threshold:.3});
 for(const x of [$('colgador'),$('cartera'),document.querySelector('footer')])mira.observe(x);
 let ancho=innerWidth,espera;
 addEventListener('resize',()=>{if(innerWidth===ancho)return;ancho=innerWidth;clearTimeout(espera);espera=setTimeout(aMedida,120)});
 }
+// Cajita de música: villancicos de dominio público tocados por el navegador, sin archivos.
+// Noche de paz (Gruber, 1818), Deck the Halls (tradicional), Jingle Bells (Pierpont, 1857).
+(()=>{
+const b=document.getElementById('musica'),AC=window.AudioContext||window.webkitAudioContext;
+if(!b||!AC)return;
+const TEMAS=[
+{negra:.62,compas:3,sube:12,
+ notas:'G4:1.5 A4:.5 G4 E4:3 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 B4:3 C5:2 C5 G4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 F5:1.5 D5:.5 B4 C5:3 E5:3 C5:1.5 G4:.5 E4 G4:1.5 F4:.5 D4 C4:6',
+ acordes:'C C C C G G C C F F C C F F C C G G C C C G C C'},
+{negra:.4,compas:2,sube:0,
+ notas:'G5:1.5 F5:.5 E5 D5 C5 D5 E5 C5 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5 B4 C5:2 G5:1.5 F5:.5 E5 D5 C5 D5 E5 C5 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5 B4 C5:2 D5:1.5 E5:.5 F5 D5 E5:1.5 F5:.5 G5 D5 E5:.5 F#5:.5 G5 A5:.5 B5:.5 C6 B5 A5 G5:2 G5:1.5 F5:.5 E5 D5 C5 D5 E5 C5 A5:.5 A5:.5 A5:.5 A5:.5 G5:1.5 F5:.5 E5 D5 C5:2',
+ acordes:'C C C C G C G C C C C C G C G C G G C G C G D G C C C C F C G C'},
+{negra:.36,compas:4,sube:12,
+ notas:'E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 E4 D4 D4 E4 D4:2 G4:2 E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 G4 G4 F4 D4 C4:4',
+ acordes:'C C C C F C D G C C C C F C G C'}];
+const ACORDE={C:[48,55,60,64],G:[43,55,59,62],F:[41,53,57,60],D:[50,57,62,66]};
+const TONO={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const midi=n=>TONO[n[0]]+(n[1]==='#'?1:0)+12*(+n.slice(-1)+1);
+let ctx,sala,musica,efectos,on=false,reloj,tema=0,cola=[],hasta=0;
+
+function armar(){
+  ctx=new AC();
+  const tope=ctx.createDynamicsCompressor();tope.connect(ctx.destination);
+  sala=ctx.createConvolver();
+  const n=ctx.sampleRate*2.2|0,eco=ctx.createBuffer(2,n,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=eco.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}
+  sala.buffer=eco;
+  const g=ctx.createGain();g.gain.value=.32;sala.connect(g);g.connect(tope);
+  musica=ctx.createGain();efectos=ctx.createGain();musica.gain.value=0;efectos.gain.value=.8;
+  for(const x of[musica,efectos]){x.connect(tope);x.connect(sala)}
+}
+// una lengüeta de cajita de música: la nota, su octava y un brillo corto
+function nota(m,t,vol,dur,sale){
+  const f=440*Math.pow(2,(m-69)/12);
+  for(const[k,v,d]of[[1,1,1],[2,.28,.6],[5.4,.07,.16]]){
+    if(f*k>14000)continue;
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.value=f*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur*d);
+    o.connect(g);g.connect(sale);o.start(t);o.stop(t+dur*d+.05);
+  }
+}
+// cascabel: ruido agudo y cortito
+function cascabel(t,vol){
+  const n=ctx.sampleRate*.09|0,bu=ctx.createBuffer(1,n,ctx.sampleRate),d=bu.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);
+  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  s.buffer=bu;f.type='bandpass';f.frequency.value=7800;f.Q.value=3;g.gain.value=vol;
+  s.connect(f);f.connect(g);g.connect(efectos);s.start(t);
+}
+function partitura(T,t0){
+  const l=[];let t=t0;
+  for(const x of T.notas.split(' ')){const[n,d]=x.split(':'),b=+(d||1);l.push([t,midi(n)+T.sube,.2,1.1+b*.45]);t+=b*T.negra}
+  T.acordes.split(' ').forEach((a,i)=>{
+    const c=ACORDE[a],u=t0+i*T.compas*T.negra;
+    for(let k=0;k<T.compas;k++)l.push([u+k*T.negra,c[T.compas===2?k*2:k]+12,k?.05:.085,1.5]);
+  });
+  l.sort((a,b)=>a[0]-b[0]);hasta=t+1.6;return l;
+}
+function seguir(){
+  const ya=ctx.currentTime;
+  if(!cola.length&&ya>hasta-1.2){cola=partitura(TEMAS[tema],Math.max(hasta,ya+.15));tema=(tema+1)%TEMAS.length}
+  while(cola.length&&cola[0][0]<ya+1.4){const[t,m,v,d]=cola.shift();if(t>ya-.05)nota(m,Math.max(t,ya),v,d,musica)}
+}
+function prender(si){
+  on=si;b.setAttribute('aria-pressed',si);b.querySelector('span').textContent=si?'Silenciar':'Música';
+  if(si){
+    if(!ctx)armar();
+    ctx.resume();clearInterval(reloj);reloj=setInterval(seguir,250);seguir();
+    musica.gain.cancelScheduledValues(ctx.currentTime);musica.gain.setTargetAtTime(.75,ctx.currentTime,.25);
+  }else{
+    clearInterval(reloj);musica.gain.cancelScheduledValues(ctx.currentTime);musica.gain.setTargetAtTime(0,ctx.currentTime,.1);
+    setTimeout(()=>{if(!on)ctx.suspend()},600);
+  }
+}
+b.addEventListener('click',()=>prender(!on));
+document.addEventListener('visibilitychange',()=>{
+  if(!on)return;
+  if(document.hidden){clearInterval(reloj);ctx.suspend()}else{ctx.resume();clearInterval(reloj);reloj=setInterval(seguir,250)}
+});
+// sonidos de la página: solo cuando la música está encendida
+window.sonar=(que,i=0)=>{
+  if(!on||!ctx)return;
+  const t=ctx.currentTime+.01;
+  if(que==='copiar'){[72,76,79,84,88].forEach((m,k)=>nota(m,t+k*.07,.2,1.5,efectos));for(let k=0;k<5;k++)cascabel(t+k*.1,.5)}
+  if(que==='guardar'){const u=t+.42;nota([72,76,79,84][i],u,.24,1.3,efectos);cascabel(u,.35);cascabel(u+.09,.25)}
+  if(que==='sacar')nota(67,t,.14,.6,efectos);
+  if(que==='lista')[72,76,79,84].forEach(m=>nota(m,t+1.05,.14,2.4,efectos));
+};
+})();
 </script>
 </body>
 </html>
